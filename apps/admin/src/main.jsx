@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './v3.css';
 import './v5.css';
 import './v6.css';
+import './v7.css';
 import './v3Enhancements.js';
 import './v4Enhancements.js';
 
