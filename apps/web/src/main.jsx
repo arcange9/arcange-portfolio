@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './styles.css';
 import './v4.css';
 import './v6.css';
+import './v8.css';
 import { initAnalytics } from './analytics.js';
 
 initAnalytics();

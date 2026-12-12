@@ -6,6 +6,7 @@ export const contentApi={list:type=>request(`/api/content/${type}`),create:(type
 export const uploadApi={image:file=>{const form=new FormData();form.append('image',file);return request('/api/uploads/image',{method:'POST',body:form});},remove:url=>request('/api/uploads/image',{method:'DELETE',body:JSON.stringify({url})})};
 export const auditApi={list:(limit=100)=>request(`/api/audit?limit=${encodeURIComponent(limit)}`)};
 export const analyticsApi={summary:(days=30)=>request(`/api/analytics/summary?days=${days}`)};
+export const contactApi={list:()=>request('/api/contact/messages'),markRead:(id,isRead)=>request(`/api/contact/messages/${id}`,{method:'PATCH',body:JSON.stringify({isRead})})};
 export const authApi={logout:()=>request('/api/auth/logout',{method:'POST'})};
 // Bootstrap is intentionally NOT called when merely loading settings. Bootstrap is an explicit setup action only; calling it on every admin navigation can recreate deleted default content.
 export const siteApi={get:async()=>{const rows=await contentApi.list('settings');return rows[0]||null;},save:(id,body)=>id?contentApi.update('settings',id,body):contentApi.create('settings',body)};

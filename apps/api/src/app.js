@@ -12,6 +12,8 @@ import uploadRoutes from './routes/upload.routes.js';
 import auditRoutes from './routes/audit.routes.js';
 import bootstrapRoutes from './routes/bootstrap.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
+import publicContactRoutes from './routes/contact.public.routes.js';
+import adminContactRoutes from './routes/contact.admin.routes.js';
 import { requireCsrf } from './middleware/csrf.middleware.js';
 import { env } from './config/environment.js';
 
@@ -39,6 +41,7 @@ export function createApp(){
   app.use(passport.initialize());
   app.use(passport.session());
   app.use('/api/analytics',analyticsRoutes);
+  app.use('/api/contact',publicContactRoutes);
   app.use((req,res,next)=>{
     if(!['POST','PATCH','PUT','DELETE'].includes(req.method))return next();
     const origin=req.get('origin');
@@ -51,6 +54,7 @@ export function createApp(){
   app.use('/api/auth',authRoutes);
   app.use('/api/uploads',uploadRoutes);
   app.use('/api/content',contentRoutes);
+  app.use('/api/contact',adminContactRoutes);
   app.use('/api/audit',auditRoutes);
   app.use('/api/bootstrap',bootstrapRoutes);
   app.use((err,_req,res,_next)=>{console.error(err);res.status(err.status||500).json({error:err.status?err.message:'Internal server error'});});

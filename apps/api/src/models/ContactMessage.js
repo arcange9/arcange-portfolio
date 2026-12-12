@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:100},email:{type:String,required:true,trim:true,lowercase:true,maxlength:254},subject:{type:String,required:true,trim:true,maxlength:140},message:{type:String,required:true,trim:true,minlength:10,maxlength:3000},isRead:{type:Boolean,default:false,index:true},createdAt:{type:Date,default:Date.now,index:true}},{versionKey:false});schema.index({createdAt:-1});export default mongoose.model('ContactMessage',schema);
