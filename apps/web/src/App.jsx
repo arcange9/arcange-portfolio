@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {motion} from 'framer-motion';
-import {ArrowDown,ArrowUpRight,Award,Bot,Check,Code2,Database,ExternalLink,FileText,GraduationCap,Image as ImageIcon,Mail,MapPin,Menu,MessageCircle,Monitor,Search,Sparkles,X} from 'lucide-react';
+import {ArrowDown,ArrowUpRight,Award,Bot,Check,Code2,Database,ExternalLink,FileText,GraduationCap,Image as ImageIcon,Mail,MapPin,Menu,MessageCircle,Monitor,Search,Sparkles,X,Send} from 'lucide-react';
 import './styles.css';import './v2.css';import './v3.css';
 import Scene3D from './Scene3D.jsx';
 const skillsFallback=['Python','C','C++','Java','JavaScript','HTML5','CSS3','React.js','Node.js','Express.js','Electron.js','MongoDB','MySQL','SQL','NoSQL'];
