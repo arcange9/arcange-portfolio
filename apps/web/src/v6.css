@@ -1,0 +1,21 @@
+/* Monochrome portfolio system + resilient loading states */
+:root{color-scheme:dark}
+body{background:#050505!important;color:#f5f5f5}
+.site{--primary:#fff;--secondary:#d4d4d4;--accent:#fff;--bg:#050505;--surface:#111;--text:#f5f5f5;--muted:#a3a3a3;background:#050505}
+.site .logo span,.site .eyebrow,.site .hero-location svg,.site .hero-stat strong,.site .stat-number,.site .about-pills svg,.site .feature-row svg,.site .scroll-cue svg,.site .detail-category{color:#fff}
+.site .button.primary{background:#f5f5f5;color:#050505;border:1px solid #f5f5f5}
+.site .button.primary:hover{background:#d4d4d4}
+.site .scroll-progress span{background:#fff;box-shadow:0 0 12px #ffffff55}
+.site .hero h1{background:none;color:#f5f5f5;-webkit-text-fill-color:#f5f5f5}
+.site .orb{background:#777;opacity:.12}
+.site .scene-glow{opacity:.16;filter:grayscale(1)}
+.site .scene-chip,.site .scene-cube .cube-face{filter:grayscale(1)}
+.site .connection-notice{position:relative;z-index:120;padding:9px 16px;text-align:center;background:#171717;border-bottom:1px solid #555;color:#ddd;font-size:12px}
+.site .loading-screen{min-height:100svh;background:#050505;color:#aaa;gap:14px}
+.site .loading-mark{font:800 52px/1 'Space Grotesk',sans-serif;color:#fff;letter-spacing:-.1em}
+.site .loading-screen strong{color:#fff}
+.site :focus-visible{outline:2px solid #fff;outline-offset:4px}
+.site .card,.site .stat-card,.site .feature-row div,.site .experience,.site .project-details-card{border-color:#ffffff24}
+.site .availability i,.site .footer-status i{background:#eee;box-shadow:0 0 10px #fff8}
+@media(max-width:720px){.site .hero{padding-top:76px;padding-bottom:70px}.site .hero h1{font-size:clamp(42px,12vw,72px)}.site .section{padding-left:18px;padding-right:18px}.site .nav{padding-inline:18px}.site .links.open{background:#090909;border:1px solid #333}.site .project-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.site *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

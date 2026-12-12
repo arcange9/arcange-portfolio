@@ -1,0 +1,9 @@
+/* Monochrome admin theme */
+:root{color-scheme:dark}
+.dashboard,.login{--primary:#fff;--secondary:#d4d4d4;--accent:#fff;--bg:#050505;--surface:#111;--text:#f5f5f5;--muted:#a3a3a3;background:#050505;color:#f5f5f5}
+.dashboard .brand,.dashboard .eyebrow,.dashboard .module-head h3,.dashboard .settings-title svg,.dashboard .side-user svg{color:#fff}
+.dashboard button.save,.dashboard .add,.dashboard .google-btn{background:#f5f5f5!important;color:#050505!important;border-color:#f5f5f5!important}
+.dashboard aside nav button.active{background:#242424;border-color:#777;color:#fff}
+.dashboard .welcome,.dashboard .module,.dashboard .editor,.dashboard .login-card{background:#101010;border-color:#303030}
+.dashboard :focus-visible,.login :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:680px){.dashboard .content{padding:12px}.dashboard .module{padding:14px 11px}}
