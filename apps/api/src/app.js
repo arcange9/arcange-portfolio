@@ -21,6 +21,11 @@ function isAllowedOrigin(origin){
   const normalized=origin.replace(/\/$/,'');
   return normalized===env.webUrl.replace(/\/$/,'')||normalized===env.adminUrl.replace(/\/$/,'')||previewOrigin.test(normalized);
 }
+function isAdminOrigin(origin){
+  if(!origin)return false;
+  const normalized=origin.replace(/\/$/,'');
+  return normalized===env.adminUrl.replace(/\/$/,'')||previewOrigin.test(normalized);
+}
 
 export function createApp(){
   const app=express();
@@ -37,7 +42,7 @@ export function createApp(){
   app.use((req,res,next)=>{
     if(!['POST','PATCH','PUT','DELETE'].includes(req.method))return next();
     const origin=req.get('origin');
-    if(!origin||!isAllowedOrigin(origin))return res.status(403).json({error:'Invalid request origin'});
+    if(!origin||!isAdminOrigin(origin))return res.status(403).json({error:'Invalid request origin'});
     next();
   });
   app.use(requireCsrf);
