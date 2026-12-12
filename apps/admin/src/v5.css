@@ -1,0 +1,99 @@
+/* Admin V2 — app-shell, responsive navigation and touch-first controls */
+.dashboard{min-height:100vh;background:radial-gradient(ellipse at 75% -10%,color-mix(in srgb,var(--primary) 18%,transparent),transparent 42%),var(--bg)}
+.dashboard>aside{width:264px;flex:0 0 264px;position:sticky;top:0;height:100vh;overflow:auto;padding:26px 16px 18px;background:color-mix(in srgb,var(--surface) 84%,transparent);border-right:1px solid #ffffff12;backdrop-filter:blur(22px)}
+.dashboard .brand{font:800 24px 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em;padding:0 13px}
+.dashboard .admin-label{margin:9px 0 0}
+.dashboard aside nav{gap:5px;margin-top:24px}
+.dashboard aside nav button{min-height:43px;padding:10px 12px;border:1px solid transparent;border-radius:11px;font-size:13px;transition:background .2s,border-color .2s,color .2s}
+.dashboard aside nav button:hover{background:#ffffff0a;border-color:#ffffff0c}
+.dashboard aside nav button.active{background:linear-gradient(100deg,color-mix(in srgb,var(--primary) 22%,transparent),color-mix(in srgb,var(--accent) 9%,transparent));border-color:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text)}
+.dashboard .side-user{gap:11px;padding:17px 9px 0}
+.dashboard .side-user img{width:40px;height:40px;border:1px solid #ffffff20}
+.dashboard .main{min-width:0}
+.dashboard .main>header{height:84px;padding:0 clamp(18px,3vw,42px);position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px)}
+.dashboard .main header h2{font:700 25px 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em}
+.dashboard .content{padding:clamp(18px,3vw,38px);max-width:1600px;margin:0 auto}
+.dashboard .welcome,.dashboard .module,.dashboard .editor{border-radius:22px;box-shadow:0 18px 55px #0002}
+.dashboard .welcome{position:relative;overflow:hidden;min-height:230px}
+.dashboard .welcome:after{content:'A.';position:absolute;right:7%;top:50%;transform:translateY(-58%) rotate(-8deg);font:900 clamp(90px,16vw,190px)/1 'Space Grotesk';letter-spacing:-.12em;color:#ffffff08;pointer-events:none}
+.dashboard .welcome>div{position:relative;z-index:1}
+.dashboard .module{background:color-mix(in srgb,var(--surface) 52%,transparent);border-color:#ffffff14}
+.dashboard .module-head{align-items:center}
+.dashboard .row{grid-template-columns:minmax(0,1fr) auto auto;min-width:0;transition:border-color .2s,background .2s}
+.dashboard .row:hover{border-color:#ffffff24;background:#ffffff08}
+.dashboard .row>div:first-child{min-width:0}
+.dashboard .row strong,.dashboard .row small{overflow-wrap:anywhere}
+.dashboard .row-actions button{min-width:38px;min-height:38px;justify-content:center}
+.dashboard button,.dashboard a{touch-action:manipulation}
+.dashboard :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dashboard .editor{width:100%;max-width:100%;background:#ffffff05}
+.dashboard .editor input:not([type=checkbox]),.dashboard .editor textarea{min-height:44px}
+.dashboard .editor textarea{min-height:120px}
+.dashboard .editor-actions button,.dashboard .add,.dashboard .logout,.dashboard .view-site{min-height:40px}
+.dashboard .settings-editor{max-width:980px}
+.dashboard .v4-dashboard{background:#ffffff05}
+@media(max-width:900px){
+ .dashboard>aside{width:220px;flex-basis:220px}
+ .dashboard .content{padding:20px}
+ .dashboard .row{grid-template-columns:minmax(0,1fr) auto}
+ .dashboard .row-actions{grid-column:1/-1;justify-content:flex-start}
+ .dashboard .welcome h1{font-size:clamp(27px,5vw,40px)}
+}
+@media(max-width:680px){
+ .dashboard{display:flex;flex-direction:column;min-height:100dvh}
+ .dashboard>aside{position:sticky;top:0;z-index:60;width:100%;height:auto;max-height:none;flex:0 0 auto;padding:12px 12px 10px;border-right:0;border-bottom:1px solid #ffffff18;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+ .dashboard .brand{font-size:20px;padding:0 5px;align-self:center}
+ .dashboard .admin-label{grid-column:1;margin:0;padding:0 5px;font-size:9px}
+ .dashboard aside nav{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;margin:7px 0 0;padding:2px 0 5px}
+ .dashboard aside nav button{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:12px;white-space:nowrap}
+ .dashboard aside nav button svg{width:15px;height:15px}
+ .dashboard .side-user{position:absolute;right:12px;top:10px;margin:0;padding:0;border:0}
+ .dashboard .side-user img{width:34px;height:34px}
+ .dashboard .side-user div{display:none}
+ .dashboard .main>header{height:auto;min-height:70px;padding:12px 16px;position:relative;gap:10px}
+ .dashboard .main header h2{font-size:21px}
+ .dashboard .main header .eyebrow{margin:0 0 3px}
+ .dashboard .header-actions{gap:6px}
+ .dashboard .logout,.dashboard .view-site{font-size:11px;padding:8px 9px;min-height:36px}
+ .dashboard .content{padding:14px 12px 28px}
+ .dashboard .welcome{min-height:0;padding:23px 20px}
+ .dashboard .welcome h1{font-size:clamp(27px,8vw,36px);line-height:1.08}
+ .dashboard .welcome p:last-child{font-size:12px;overflow-wrap:anywhere}
+ .dashboard .welcome>svg{display:none}
+ .dashboard .welcome:after{right:3%;top:30%;font-size:110px}
+ .dashboard .module{padding:15px 12px;border-radius:17px}
+ .dashboard .module-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:17px}
+ .dashboard .module-head>div:last-child{width:100%;justify-content:flex-end}
+ .dashboard .module-head h3{font-size:21px}
+ .dashboard .row{grid-template-columns:minmax(0,1fr);gap:10px;padding:13px;border-radius:13px}
+ .dashboard .row small{white-space:normal;max-width:100%;line-height:1.5}
+ .dashboard .row .status{justify-self:start}
+ .dashboard .row-actions{grid-column:auto;justify-content:flex-start;flex-wrap:wrap}
+ .dashboard .row-actions button{min-height:42px;min-width:42px}
+ .dashboard .table{gap:8px}
+ .dashboard .editor{padding:16px 12px;border-radius:15px;gap:14px}
+ .dashboard .editor-heading{gap:8px}
+ .dashboard .editor-heading h3{font-size:21px}
+ .dashboard .editor-actions{position:sticky;bottom:0;padding:10px 0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);z-index:5}
+ .dashboard .editor-actions button{flex:1;justify-content:center}
+ .dashboard .color-grid{grid-template-columns:1fr}
+ .dashboard .settings-title{align-items:flex-start}
+ .dashboard .settings-title h3{font-size:19px}
+ .dashboard .modal-backdrop{padding:12px}
+ .dashboard .modal{width:100%;max-width:100%;max-height:85dvh;overflow:auto}
+ .dashboard .v4-dashboard{padding:15px 12px;margin-top:14px}
+ .dashboard .v4-head{align-items:flex-start;flex-direction:column}
+ .dashboard .v4-actions{width:100%}
+ .dashboard .v4-actions button{flex:1;min-height:40px}
+ .dashboard .v4-cards,.dashboard .dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard .v4-card{min-width:0;padding:12px}
+ .dashboard .v4-card strong{font-size:22px}
+}
+@media(max-width:380px){
+ .dashboard .main>header{align-items:flex-start;flex-direction:column}
+ .dashboard .header-actions{width:100%}
+ .dashboard .header-actions>*{flex:1;justify-content:center}
+ .dashboard aside nav button{font-size:11px;padding:8px 9px}
+ .dashboard .v4-cards,.dashboard .dashboard-cards{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.dashboard *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}

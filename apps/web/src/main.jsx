@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
+import './v4.css';
 import { initAnalytics } from './analytics.js';
 
 initAnalytics();
