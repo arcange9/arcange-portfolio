@@ -1,67 +1,305 @@
 # Arcange Personal Portfolio
 
-A modern, colorful, full-stack personal portfolio and content management platform for Mukamyi Izere Arcange.
+[![Portfolio quality checks](https://github.com/arcange9/arcange-portfolio/actions/workflows/portfolio-ci.yml/badge.svg)](https://github.com/arcange9/arcange-portfolio/actions/workflows/portfolio-ci.yml)
 
-## Stack
-- React + Vite
-- Node.js + Express
-- MongoDB + Mongoose
-- Google OAuth
-- REST API
-- Vercel (web)
-- Render (API)
+A responsive, full-stack developer portfolio and content-management platform for **Mukamyi Izere Arcange**. The project includes a public portfolio, a separate authenticated admin application, and an API backed by MongoDB.
 
-## Apps
-- `apps/web` — public portfolio
-- `apps/admin` — secure admin dashboard
-- `apps/api` — backend API
+The visual identity uses an obsidian-black interface with emerald and amber accents, compact content previews, dedicated content pages, motion effects and a custom desktop cursor.
 
-## Production URLs
-- Web: https://arcange-portfolio.vercel.app
-- API: https://arcange-portfolio-api.onrender.com
-- Health check: https://arcange-portfolio-api.onrender.com/api/health
+## Live applications
 
-## Environment variables
-### Vercel — `apps/web`
-Set:
-- `VITE_API_URL=https://arcange-portfolio-api.onrender.com`
+| Application | URL |
+|---|---|
+| Public portfolio | [arcange-portfolio.vercel.app](https://arcange-portfolio.vercel.app) |
+| Admin dashboard | [arcange-portfolio-admin.vercel.app](https://arcange-portfolio-admin.vercel.app) |
+| Backend API | [arcange-portfolio-api.onrender.com](https://arcange-portfolio-api.onrender.com) |
+| API health check | [`/api/health`](https://arcange-portfolio-api.onrender.com/api/health) |
 
-See `apps/web/.env.example` for the template.
+The public website and admin dashboard are separate Vercel applications. The API is deployed separately.
 
-### Render — `apps/api`
-Set:
-- `MONGODB_URI`
-- `SESSION_SECRET`
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
-- `ADMIN_EMAIL`
-- `NODE_ENV=production`
-- `WEB_URL=https://arcange-portfolio.vercel.app`
-- `ADMIN_URL=https://arcange-portfolio.vercel.app/admin`
+## Project structure
 
-See `apps/api/.env.example` for the template. Never commit real secrets, OAuth credentials, database passwords, or production `.env` files.
+```text
+arcange-portfolio/
+├── apps/
+│   ├── web/          # Public React + Vite portfolio
+│   ├── admin/        # Authenticated React + Vite CMS dashboard
+│   └── api/          # Express REST API and MongoDB models
+├── packages/         # Shared workspace packages
+├── docs/             # Project documentation
+├── scripts/          # Project scripts
+├── .github/
+│   └── workflows/    # GitHub Actions quality checks
+├── package.json      # npm workspace and root scripts
+└── README.md
+```
 
-## Frontend → API connection
-The web app reads `VITE_API_URL` and requests public content from:
-`/api/content/public`
+## Main features
 
-The Express API allows the configured `WEB_URL` and `ADMIN_URL` through CORS and stores sessions in MongoDB.
+### Public portfolio
 
-## Security
-Admin access uses Google authentication plus an authorized-email allowlist. Secrets must remain in deployment environment variables and must never be committed to Git.
+- Dedicated pages for About, Skills, Projects, Education, Experience, Achievements, Certificates and Contact.
+- Compact homepage previews with links to the full content pages.
+- Skills grouped into areas such as Programming Languages, Web Development, AI & Machine Learning, Databases, Embedded Systems & IoT, Digital Electronics, Computer Hardware, Design & CAD, Desktop Applications, Developer Tools and Operating Systems.
+- Technology logos and category filters on the skills page.
+- Project browsing with category filters and search.
+- Complete contact details, configured social links and the contact form on the homepage.
+- Responsive layouts for desktop, tablet and mobile screens.
+- Three.js hero visuals, animated sections and 3D card interactions.
+- A custom animated orbital cursor on devices with a fine pointer. It is disabled for touch devices and users who prefer reduced motion.
+- An animated CSS-3D loading experience.
+- Admin-configurable theme colors, section visibility, section order, preview counts and motion settings.
 
-## Development
-From the repository root:
+### Admin dashboard
+
+The separate admin application provides content-management tools for:
+
+- Profile and biography.
+- Projects and technologies.
+- Skills, categories, logo identifiers and publication status.
+- Education and experience.
+- Achievements and certificates.
+- Social links.
+- CVs and media.
+- Website settings, page sections, theme and motion controls.
+- Contact-message inbox.
+- Portfolio analytics.
+- Audit logs, content revisions and Trash.
+- JSON content backup.
+
+Admin access uses Google OAuth and an authorized-email allowlist. Only the configured admin email is allowed to sign in.
+
+### Backend API
+
+The API provides:
+
+- Public portfolio content.
+- Authenticated content-management endpoints.
+- Google OAuth session handling.
+- MongoDB-backed session storage.
+- Image and document upload endpoints.
+- Contact-message submission and admin inbox endpoints.
+- Analytics and audit records.
+- Content revision, restore and Trash operations.
+- Website settings validation.
+- API and database health reporting.
+
+Uploaded images are limited to 5 MB and supported image formats. CV document uploads support PDF and DOCX files up to 10 MB. Managed media is stored in Supabase Storage.
+
+## Technology stack
+
+| Area | Technologies |
+|---|---|
+| Public frontend | React, Vite, Framer Motion, Three.js, Lucide React |
+| Admin frontend | React, Vite, Lucide React |
+| Backend | Node.js, Express |
+| Database and sessions | MongoDB, Mongoose, connect-mongo |
+| Authentication | Passport.js, Google OAuth 2.0 |
+| Security | Helmet, CORS allowlisting, CSRF protection, rate limiting, secure sessions |
+| Media storage | Supabase Storage |
+| Public/admin hosting | Vercel |
+| API hosting | Render |
+| Automation | GitHub Actions |
+
+## Public page routes
+
+The public application supports these paths:
+
+| Page | Route |
+|---|---|
+| Home | `/` |
+| About | `/about` |
+| Skills | `/skills` |
+| Projects | `/projects` |
+| Education | `/education` |
+| Experience | `/experience` |
+| Achievements | `/achievements` |
+| Certificates | `/certificates` |
+| Contact | `/contact` |
+
+Vercel rewrite rules send these page requests to the React application so direct visits and browser refreshes work.
+
+## Getting started
+
+### Requirements
+
+- Node.js 22 or a compatible modern Node.js release.
+- npm with workspace support.
+- A MongoDB database for the API.
+- Google OAuth credentials for admin authentication.
+- Supabase Storage credentials if you need to upload images or CV documents.
+
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/arcange9/arcange-portfolio.git
+cd arcange-portfolio
 npm install
 ```
 
-Run the web app and API using the workspace scripts/configuration in the repository.
+### 2. Configure the API
+
+Copy `apps/api/.env.example` to `apps/api/.env` and set the values for your development environment.
+
+Required API variables:
+
+| Variable | Purpose |
+|---|---|
+| `MONGODB_URI` | MongoDB connection string |
+| `SESSION_SECRET` | Long, random session-signing secret |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
+| `ADMIN_EMAIL` | The single authorized admin email address |
+| `API_URL` | Public API base URL used for OAuth callback configuration |
+
+Other API settings:
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | API listening port; defaults to `5000` |
+| `NODE_ENV` | Set to `development` locally and `production` when deployed |
+| `WEB_URL` | Public website origin allowed by CORS |
+| `ADMIN_URL` | Separate admin application origin allowed by CORS and used after login |
+| `UPLOAD_DIR` | Local upload directory setting |
+| `SUPABASE_URL` | Supabase project URL for managed uploads |
+| `SUPABASE_SECRET_KEY` | Server-only Supabase secret key |
+| `SUPABASE_STORAGE_BUCKET` | Storage bucket name; defaults to `portfolio-images` |
+
+Supabase variables are needed for managed image and document uploads. Never expose the Supabase secret key in frontend code.
+
+For local development, the API normally listens on `http://localhost:5000`. Set `WEB_URL` and `ADMIN_URL` to the actual local origins used by your Vite development servers.
+
+### 3. Configure the frontend applications
+
+The public website and admin application both read `VITE_API_URL`.
+
+Create `apps/web/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+Create `apps/admin/.env.local`:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+For production, set `VITE_API_URL` to:
+
+```text
+https://arcange-portfolio-api.onrender.com
+```
+
+### 4. Configure Google OAuth
+
+In Google Cloud Console, configure the OAuth consent screen and OAuth client.
+
+Register this authorized redirect URI for the API:
+
+```text
+https://arcange-portfolio-api.onrender.com/api/auth/google/callback
+```
+
+For local development, also register the callback matching your local `API_URL`, for example:
+
+```text
+http://localhost:5000/api/auth/google/callback
+```
+
+The account email must match `ADMIN_EMAIL`. The backend rejects other Google accounts.
+
+### 5. Run the applications
+
+Run each command in a separate terminal from the repository root:
+
+**Public website**
+
+```bash
+npm run dev
+```
+
+**Admin dashboard**
+
+```bash
+npm run dev:admin
+```
+
+**API**
+
+```bash
+npm run dev:api
+```
+
+Vite may select another available port if its default port is already in use. Set the corresponding `WEB_URL` and `ADMIN_URL` values to the actual development origins.
+
+## Build and quality checks
+
+Build the frontend workspaces from the repository root:
+
+```bash
+npm run build
+```
+
+The GitHub Actions workflow `.github/workflows/portfolio-ci.yml` runs on pull requests to `main` and relevant pushes. It:
+
+1. Installs the npm workspace dependencies.
+2. Builds the public website and admin dashboard.
+3. Runs Node.js syntax checks on the API source files.
+
+The API package currently uses `npm start` for production and `npm run dev` for watch-mode development.
 
 ## Deployment
-1. Push changes to `main` on GitHub.
-2. Vercel builds `apps/web`.
-3. Render builds and starts `apps/api`.
-4. Configure production environment variables in Vercel and Render.
-5. Verify the API health endpoint and then test the portfolio in the browser.
+
+### Vercel — public website
+
+- Project root directory: `apps/web`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Set `VITE_API_URL` to the deployed API URL.
+
+### Vercel — admin dashboard
+
+- Project root directory: `apps/admin`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Set `VITE_API_URL` to the same deployed API URL.
+
+### Render — API
+
+- Deploy the API from `apps/api` using the repository's workspace-aware install configuration.
+- Start command: `npm start`
+- Configure the required API environment variables in Render.
+- Set `WEB_URL` and `ADMIN_URL` to the deployed Vercel origins.
+- Set `API_URL` to the public Render API origin.
+- Configure Google OAuth's authorized redirect URI to `{API_URL}/api/auth/google/callback`.
+
+After deployment, check:
+
+```text
+https://arcange-portfolio-api.onrender.com/api/health
+```
+
+A healthy response reports `ok: true` and `database: "connected"`.
+
+## Security notes
+
+- Do not commit `.env`, `.env.local`, OAuth secrets, database credentials or Supabase secret keys.
+- Keep Supabase secret credentials on the server only. Never prefix them with `VITE_`.
+- Admin routes require an authenticated, authorized Google account.
+- State-changing admin requests use CSRF protection.
+- Sessions are stored in MongoDB.
+- The API uses request rate limits, security headers and origin checks.
+- Uploaded files are validated by content signatures and size limits.
+
+## Contributing
+
+1. Create a feature branch from `main`.
+2. Make focused changes and preserve existing CMS data and API contracts.
+3. Run `npm run build` locally.
+4. Open a pull request against `main`.
+5. Check the GitHub Actions quality workflow before merging.
+
+## License
+
+No license is currently specified in this repository. Contact the repository owner before reusing or redistributing project code.
