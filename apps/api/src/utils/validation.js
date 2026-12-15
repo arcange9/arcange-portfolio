@@ -24,7 +24,7 @@ function validateSiteControls(value){
  }
  if(value.previewCounts!==undefined){
   if(!value.previewCounts||typeof value.previewCounts!=='object'||Array.isArray(value.previewCounts))bad('previewCounts must be an object');
-  for(const [key,count] of Object.entries(value.previewCounts)){if(!PREVIEW_KEYS.includes(key))bad('Unknown preview count: '+key);if(!Number.isInteger(Number(count))||Number(count)<1||Number(count)>30)bad(key+' preview count must be between 1 and 30');}
+  for(const [key,count] of Object.entries(value.previewCounts)){if(!PREVIEW_KEYS.includes(key))bad('Unknown preview count: '+key);if(!Number.isInteger(Number(count))||Number(count)<1||Number(count)>3)bad(key+' preview count must be between 1 and 3');}
  }
  if(value.effects!==undefined){
   if(!value.effects||typeof value.effects!=='object'||Array.isArray(value.effects))bad('effects must be an object');
