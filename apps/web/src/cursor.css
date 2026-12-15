@@ -1,0 +1,30 @@
+/* Fine-pointer-only orbital cursor. The native OS cursor remains available. */
+.site .cursor-fx{position:fixed;z-index:99999;left:0;top:0;width:58px;height:58px;pointer-events:none;opacity:0;visibility:hidden;transform:translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0) translate(-50%,-50%) perspective(220px) rotateX(var(--cursor-tilt-x,0deg)) rotateY(var(--cursor-tilt-y,0deg));transform-style:preserve-3d;will-change:transform,opacity;transition:opacity .18s ease,visibility .18s ease}
+.site .cursor-fx.is-visible{opacity:1;visibility:visible}
+.site .cursor-fx-aura{position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,#10b98124 0%,#10b9810c 48%,transparent 72%);filter:blur(4px);transition:transform .28s ease,opacity .28s ease}
+.site .cursor-fx-orbit{position:absolute;inset:5px;border:1px solid #6ee7b7aa;border-radius:50%;box-shadow:0 0 12px #10b98130,inset 0 0 10px #10b98112;transform-style:preserve-3d}
+.site .cursor-fx-orbit-one{transform:rotateX(68deg) rotateZ(0deg);animation:cursor-orbit-a 4.8s linear infinite}
+.site .cursor-fx-orbit-two{inset:9px;border-color:#fbbf2477;transform:rotateY(70deg) rotateX(18deg);animation:cursor-orbit-b 5.6s linear infinite}
+.site .cursor-fx-orbit-three{inset:13px;border-style:dashed;border-color:#10b98188;transform:rotateX(18deg) rotateY(68deg);animation:cursor-orbit-c 7s linear infinite reverse}
+.site .cursor-fx-satellite{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #f59e0b;transform-origin:0 0}
+.site .cursor-fx-satellite-one{animation:cursor-satellite-a 2.8s linear infinite}
+.site .cursor-fx-satellite-two{width:4px;height:4px;background:#a7f3d0;box-shadow:0 0 9px #10b981;animation:cursor-satellite-b 3.8s linear infinite}
+.site .cursor-fx-center{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border:1px solid #ecfdf5;border-radius:50%;background:#10b981;box-shadow:0 0 12px #10b981,0 0 25px #10b981aa;transition:width .2s,height .2s,margin .2s,background .2s}
+.site .cursor-fx-label{position:absolute;left:50%;top:calc(100% + 10px);padding:3px 6px;border:1px solid #10b98155;border-radius:5px;background:#09090bf0;color:#a7f3d0;font:600 7px 'JetBrains Mono',monospace;letter-spacing:.13em;white-space:nowrap;opacity:0;transform:translate(-50%,4px);transition:opacity .18s ease,transform .18s ease}
+.site .cursor-fx-label:after{content:'MOVE'}
+.site .cursor-fx.is-visible:not(.is-text-field) .cursor-fx-label{opacity:.78;transform:translate(-50%,0)}
+.site .cursor-fx.is-interactive{width:74px;height:74px}
+.site .cursor-fx.is-interactive .cursor-fx-aura{inset:-18px;transform:scale(1.16);opacity:1}
+.site .cursor-fx.is-interactive .cursor-fx-orbit{border-color:#fbbf24}
+.site .cursor-fx.is-interactive .cursor-fx-center{width:11px;height:11px;margin:-5.5px;background:#f59e0b;box-shadow:0 0 15px #f59e0b,0 0 32px #f59e0b88}
+.site .cursor-fx.is-interactive .cursor-fx-label{opacity:1}
+.site .cursor-fx.is-interactive .cursor-fx-label:after{content:'OPEN'}
+.site .cursor-fx.is-pressed{transform:translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0) translate(-50%,-50%) scale(.78)}
+.site .cursor-fx.is-text-field{opacity:0!important;visibility:hidden!important}
+@keyframes cursor-orbit-a{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes cursor-orbit-b{to{transform:rotateY(70deg) rotateX(18deg) rotateZ(-360deg)}}
+@keyframes cursor-orbit-c{to{transform:rotateX(18deg) rotateY(68deg) rotateZ(360deg)}}
+@keyframes cursor-satellite-a{from{transform:rotate(0deg) translateX(29px)}to{transform:rotate(360deg) translateX(29px)}}
+@keyframes cursor-satellite-b{from{transform:rotate(180deg) translateX(22px)}to{transform:rotate(540deg) translateX(22px)}}
+@media(hover:none),(pointer:coarse){.site .cursor-fx{display:none!important}}
+@media(prefers-reduced-motion:reduce){.site .cursor-fx,.site .cursor-fx *{animation:none!important;transition:none!important}}

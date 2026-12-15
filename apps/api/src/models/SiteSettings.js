@@ -21,7 +21,7 @@ const siteSettingsSchema = new mongoose.Schema({
   siteControls: {
     sections: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
     sectionOrder: { type: [String], default: ['about','skills','projects','education','experience','achievements','certificates','contact'] },
-    previewCounts: { type: mongoose.Schema.Types.Mixed, default: () => ({ skills: 12, projects: 3, education: 3, experience: 3, achievements: 3, certificates: 3 }) },
+    previewCounts: { type: mongoose.Schema.Types.Mixed, default: () => ({ skills: 3, projects: 3, education: 3, experience: 3, achievements: 3, certificates: 3 }) },
     effects: { type: mongoose.Schema.Types.Mixed, default: () => ({ threeD: true, scrollAnimations: true, pointerParallax: true, particleField: true, intensity: 0.7 }) },
     showHero: { type: Boolean, default: true },
     showFooter: { type: Boolean, default: true },
