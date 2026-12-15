@@ -23,7 +23,7 @@ const starterSkillCatalog=[
  ['Git','Developer Tools','git'],['GitHub','Developer Tools','github'],
  ['Windows','Operating Systems','windows'],['Linux','Operating Systems','linux'],
  ['IT Support & Troubleshooting','IT Support & Troubleshooting','']
-].map(([name,category,icon],sortOrder)=>({name,category,icon,level:0,published:true,sortOrder}));
+].map(([name,category,icon],sortOrder)=>({name,category,icon,level:0,published:true,sortOrder})).filter((item,index,all)=>all.findIndex(other=>other.name.toLowerCase()===item.name.toLowerCase())===index);
 const projectCategories=['Web Development','AI & Machine Learning','Mobile Applications','Desktop Applications','Embedded Systems & IoT','Hardware & Electronics','Education','Developer Tools','Other'];
 const fields={
  profiles:[['name','Name','text',true],['title','Professional title','text'],['shortBio','Short bio','textarea'],['longBio','Full biography','textarea'],['photoUrl','Profile photo','url'],['location','Location','text'],['email','Email','email'],['phone','Phone','text'],['resumeUrl','Resume / CV PDF','url']],
@@ -137,7 +137,7 @@ function SettingsEditor({initial,onSaved}){
    seoTitle:initial?.seoTitle||'',
    seoDescription:initial?.seoDescription||'',
    colors:{...colorDefaults,...initial?.colors},
-   siteControls:{...defaultSiteControls,...saved,sections:{...defaultSiteControls.sections,...saved.sections},previewCounts:{...defaultSiteControls.previewCounts,...saved.previewCounts},effects:{...defaultSiteControls.effects,...saved.effects},sectionOrder:Array.isArray(saved.sectionOrder)&&saved.sectionOrder.length===siteSectionIds.length?saved.sectionOrder:defaultSiteControls.sectionOrder}
+   siteControls:{...defaultSiteControls,...saved,sections:{...defaultSiteControls.sections,...saved.sections},previewCounts:{...defaultSiteControls.previewCounts,...saved.previewCounts,skills:Math.max(12,Number(saved.previewCounts?.skills)||12)},effects:{...defaultSiteControls.effects,...saved.effects},sectionOrder:Array.isArray(saved.sectionOrder)&&saved.sectionOrder.length===siteSectionIds.length?saved.sectionOrder:defaultSiteControls.sectionOrder}
   };
  });
  const[saving,setSaving]=useState(false);
