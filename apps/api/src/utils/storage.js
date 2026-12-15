@@ -52,7 +52,7 @@ export async function uploadDocument(buffer, mimeType, folder = 'documents') {
   if (mimeType !== 'application/pdf') throw Object.assign(new Error('Unsupported document MIME type'), { status: 415 });
   const filename = crypto.randomBytes(18).toString('hex') + '.pdf';
   const storagePath = folder + '/' + filename;
-  const endpoint = env.supabaseUrl.replace(/\\/$/, '') + '/storage/v1/object/' + encodeURIComponent(env.supabaseBucket) + '/' + encodeStoragePath(storagePath);
+  const endpoint = (env.supabaseUrl.endsWith('/') ? env.supabaseUrl.slice(0, -1) : env.supabaseUrl) + '/storage/v1/object/' + encodeURIComponent(env.supabaseBucket) + '/' + encodeStoragePath(storagePath);
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.supabaseSecretKey, apikey: env.supabaseSecretKey, 'Content-Type': mimeType, 'Cache-Control': '31536000', 'x-upsert': 'false' },
