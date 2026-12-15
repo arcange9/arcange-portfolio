@@ -266,3 +266,21 @@ body{background:var(--arc-bg)!important;color:var(--arc-text);font-family:'Inter
  .site .scene-3d,.site .scene-cube-wrap,.site .scene-orbit,.site .scene-chip{animation:none!important}
  .site .showcase-track{scroll-behavior:auto}
 }
+
+/* Technology logos, category filters and progressive content disclosure */
+.site .skill-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.site .skill-filters button{padding:8px 11px;border:1px solid #ffffff15;border-radius:8px;background:#18181b;color:#a1a1aa;font:500 9px 'JetBrains Mono',monospace;cursor:pointer;transition:.2s}
+.site .skill-filters button:hover{border-color:#10b98155;color:#d1fae5}
+.site .skill-filters button.active{border-color:#10b98166;background:#10b98112;color:#a7f3d0}
+.site .skill-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.site .skill-top small{margin:0}
+.site .skill-logo{position:relative;display:inline-grid;place-items:center;flex:none;overflow:hidden;border:1px solid #10b98130;border-radius:10px;background:linear-gradient(145deg,#1d2823,#0c0c0f);color:#6ee7b7}
+.site .skill-logo b{font:700 14px 'JetBrains Mono',monospace}
+.site .skill-logo img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;filter:brightness(0) saturate(100%) invert(77%) sepia(43%) saturate(615%) hue-rotate(101deg) brightness(92%) contrast(89%)}
+.site .skill strong{font-size:14px;letter-spacing:-.02em}
+.site .skill span{display:block;margin-top:8px;color:#6ee7b7;font:500 8px 'JetBrains Mono',monospace;letter-spacing:.06em}
+.site .section-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:10px 14px;border:1px solid #10b98150;border-radius:9px;background:#10b9810d;color:#a7f3d0;font:600 10px 'Inter',sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.site .section-more:hover{transform:translateY(-2px);border-color:#10b981;background:#10b98118}
+.site .about-copy:not(.expanded){display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.site .about-copy.expanded{display:block}
+@media(max-width:760px){.site .skill-filters{gap:6px}.site .skill-filters button{padding:7px 9px;font-size:8px}.site .section-more{width:100%}}
