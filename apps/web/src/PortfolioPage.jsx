@@ -28,7 +28,7 @@ function SocialIcon({name}) {
 function EmptyState({title,text}) { return <div className="subpage-empty"><h3>{title}</h3><p>{text}</p></div>; }
 
 export default function PortfolioPage({
-  page, profile = {}, skills = [], projects = [], education = [], experience = [],
+  page, enabled = true, profile = {}, skills = [], projects = [], education = [], experience = [],
   achievements = [], certificates = [], socials = [], resumeUrl = '', onSelectProject,
   onPreviewImage, contactForm
 }) {
@@ -45,6 +45,7 @@ export default function PortfolioPage({
   ),[projects,projectCategory,projectQuery]);
 
   if (!TITLES[page]) return <main id="main" className="subpage"><div className="subpage-wrap"><EmptyState title={heading[0]} text={heading[1]}/><a className="subpage-back" href="/"><ArrowLeft size={15}/> Back to home</a></div></main>;
+  if (!enabled) return <main id="main" className="subpage"><div className="subpage-wrap"><EmptyState title={heading[0]+' is currently hidden'} text="This section has been disabled from the portfolio settings."/><a className="subpage-back" href="/"><ArrowLeft size={15}/> Back to home</a></div></main>;
 
   return <main id="main" className="subpage">
     <div className="subpage-wrap">
