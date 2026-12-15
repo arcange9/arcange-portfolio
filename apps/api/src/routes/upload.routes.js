@@ -17,10 +17,13 @@ router.post('/file',uploadLimiter,requireAdmin,async(req,res,next)=>{
     if(!String(req.headers['content-type']||'').toLowerCase().startsWith('multipart/form-data'))return res.status(415).json({error:'Use multipart/form-data for file uploads'});
     const{originalName,buffer}=await parseMultipart(req,'file',MAX_DOCUMENT_BYTES);
     if(!buffer.length||buffer.length>MAX_DOCUMENT_BYTES)return res.status(413).json({error:'Document must be between 1 byte and 10 MB'});
-    if(buffer.subarray(0,5).toString('ascii')!=='%PDF-')return res.status(415).json({error:'Only valid PDF documents are supported for CV uploads'});
-    const uploaded=await uploadDocument(buffer,'application/pdf','documents');
-    await audit(req,'UPLOAD','cvs','PDF document uploaded to Supabase Storage',uploaded.path,{mimeType:'application/pdf',size:buffer.length,originalName});
-    res.status(201).json({url:uploaded.url,filename:uploaded.filename,path:uploaded.path,mimeType:'application/pdf',size:buffer.length,originalName});
+    const isPdf=buffer.subarray(0,5).toString('ascii')==='%PDF-';
+    const isDocx=originalName.toLowerCase().endsWith('.docx')&&buffer.length>=4&&buffer[0]===0x50&&buffer[1]===0x4b&&buffer[2]===0x03&&buffer[3]===0x04;
+    const mimeType=isPdf?'application/pdf':isDocx?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'';
+    if(!mimeType)return res.status(415).json({error:'Only valid PDF and DOCX CV documents are supported'});
+    const uploaded=await uploadDocument(buffer,mimeType,'documents');
+    await audit(req,'UPLOAD','cvs','CV document uploaded to Supabase Storage',uploaded.path,{mimeType,size:buffer.length,originalName});
+    res.status(201).json({url:uploaded.url,filename:uploaded.filename,path:uploaded.path,mimeType,size:buffer.length,originalName});
   }catch(e){next(e);}
 });
 router.delete('/file',requireAdmin,async(req,res,next)=>{
