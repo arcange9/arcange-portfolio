@@ -1,5 +1,5 @@
 import { useEffect,useMemo,useState } from 'react';
-import { ShieldCheck,LogOut,User,FolderKanban,Wrench,GraduationCap,Award,Image as ImageIcon,FileText,Settings,Link as LinkIcon,Plus,Trash2,Pencil,RefreshCw,Palette,Save,Eye,Upload,History,Archive,RotateCcw,Activity,MousePointerClick,Mail,Download,BarChart3,Inbox,Check } from 'lucide-react';
+import { ShieldCheck,LogOut,User,FolderKanban,Wrench,GraduationCap,Award,Image as ImageIcon,FileText,Settings,Link as LinkIcon,Plus,Trash2,Pencil,RefreshCw,Palette,Save,Eye,Upload,History,Archive,RotateCcw,Activity,MousePointerClick,Mail,Download,BarChart3,Inbox,Check,Code2 } from 'lucide-react';
 import { API,contentApi,siteApi,uploadApi,auditApi,authApi,analyticsApi,contactApi } from './api';
 import './styles.css';
 const modules=[['Overview','overview',ShieldCheck],['Messages','messages',Inbox],['Profile','profiles',User],['Projects','projects',FolderKanban],['Skills','skills',Wrench],['Education','education',GraduationCap],['Experience','experience',GraduationCap],['Achievements','achievements',Award],['Certificates','certificates',Award],['Media','media',ImageIcon],['CV','cvs',FileText],['Social Links','socials',LinkIcon],['Settings','settings',Settings],['Audit Logs','audit',History],['Trash','trash',Archive]];
@@ -19,6 +19,25 @@ const fields={
 };
 const colorDefaults={primary:'#10B981',secondary:'#F59E0B',accent:'#10B981',background:'#09090B',surface:'#18181B',text:'#F4F4F5',muted:'#A1A1AA'};const uploadableKeys=new Set(['photoUrl','imageUrl']);const clearableKeys=new Set(['photoUrl','imageUrl','url','resumeUrl']);
 function normalizeValue(key,value){if(key==='technologies')return Array.isArray(value)?value.join(', '):(value||'');if(['featured','published','enabled','active'].includes(key))return value!==false;if(key.endsWith('Date')&&value)return String(value).slice(0,10);return value??'';}
+
+const skillIconSlugMap={
+ python:'python',c:'c', 'c++':'cplusplus',java:'java',javascript:'javascript',typescript:'typescript',
+ html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express','electron.js':'electron',
+ mongodb:'mongodb',mysql:'mysql',postgresql:'postgresql',git:'git',github:'github',docker:'docker',
+ tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai',figma:'figma',arduino:'arduino',
+ 'raspberry pi':'raspberrypi',kotlin:'kotlin',flutter:'flutter',android:'android',swift:'swift',
+ linux:'linux',windows:'windows',ubuntu:'ubuntu',firebase:'firebase',vite:'vite',
+ 'visual studio code':'visualstudiocode',googlecloud:'googlecloud',aws:'amazonaws',kicad:'kicad'
+};
+function getSkillIconSlug(name,icon){
+ const value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase().replace(/^simpleicons:/,'');
+ return /^[a-z0-9-]+$/.test(value)?value:'';
+}
+function SkillLogo({name,icon,size=34}){
+ const slug=getSkillIconSlug(name,icon);
+ return <span className="skill-logo" style={{width:size,height:size}}><b>{String(name||'?').slice(0,1).toUpperCase()}</b>{slug&&<img src={'https://cdn.simpleicons.org/'+slug} alt="" loading="lazy" onError={e=>e.currentTarget.remove()}/>}</span>;
+}
+
 function Editor({type,initial,onSaved,onCancel}){
  const definition=fields[type]||[];
  const[form,setForm]=useState(()=>Object.fromEntries(definition.map(([k])=>[k,normalizeValue(k,initial?.[k])])));
@@ -56,26 +75,29 @@ function Editor({type,initial,onSaved,onCancel}){
  return <form className="editor" onSubmit={save}>
   <div className="editor-heading"><div><p className="eyebrow">CMS EDITOR</p><h3>{initial?'Edit':'Add'} {type}</h3></div>{initial&&<span className="editor-badge">Database synced</span>}</div>
   {definition.map(([k,l,t,r,options])=>{
+   const fieldId='field-'+type+'-'+k;
    const imageUpload=uploadableKeys.has(k)||(type==='media'&&k==='url');
    const pdfUpload=(type==='cvs'&&k==='url')||(type==='profiles'&&k==='resumeUrl');
    const canClear=clearableKeys.has(k);
-   return <label key={k}>{l}
-    {t==='checkbox'?<span className="check"><input type="checkbox" checked={!!form[k]} onChange={e=>set(k,e.target.checked)}/>{l}</span>
-    :t==='textarea'?<textarea value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
-    :t==='select'?<select value={form[k]} onChange={e=>set(k,e.target.value)} required={r}><option value="">Choose a category</option>{(options||[]).map(option=><option key={option} value={option}>{option}</option>)}</select>
+   if(t==='checkbox')return <label className="check" key={k}><input type="checkbox" checked={!!form[k]} onChange={e=>set(k,e.target.checked)}/>{l}</label>;
+   return <div className="editor-field" key={k}>
+    <label htmlFor={fieldId}>{l}</label>
+    {t==='textarea'?<textarea id={fieldId} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
+    :t==='select'?<select id={fieldId} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}><option value="">Choose a category</option>{(options||[]).map(option=><option key={option} value={option}>{option}</option>)}</select>
     :<div className="input-with-upload">
-      <input type={t} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
+      <input id={fieldId} type={t} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
       {(imageUpload||pdfUpload)&&<span className="upload-actions">
        {imageUpload&&<label className="upload-btn"><Upload size={14}/>{uploading===k?'Uploading…':'Upload image'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>handleImageUpload(k,e)} disabled={!!uploading} hidden/></label>}
        {pdfUpload&&<label className="upload-btn"><FileText size={14}/>{uploading===k?'Uploading PDF…':'Upload CV PDF'}<input type="file" accept="application/pdf,.pdf" onChange={e=>handlePdfUpload(k,e)} disabled={!!uploading} hidden/></label>}
        {canClear&&form[k]&&<button type="button" className="clear-image" onClick={()=>set(k,'')} disabled={!!uploading}>Remove</button>}
       </span>}
       {pdfUpload&&form[k]&&<a className="file-preview-link" href={form[k]} target="_blank" rel="noreferrer">Open currently uploaded PDF ↗</a>}
-      {type==='skills'&&k==='icon'&&form[k]&&<small className="field-help">Logo slug: {form[k]}. Use a Simple Icons slug such as python, react, or arduino.</small>}
+      {type==='skills'&&k==='icon'&&<small className="field-help">Enter a Simple Icons slug, e.g. python, react, arduino, mongodb or figma.</small>}
      </div>}
-   </label>;
+    {type==='skills'&&k==='icon'&&<div className="skill-logo-preview"><SkillLogo name={form.name} icon={form.icon} size={38}/><span>Logo preview for {form.name||'your technology'}</span></div>}
+   </div>;
   })}
-  <p className="upload-note">{type==='cvs'||type==='profiles'?'CV documents are uploaded as PDF files to private admin-controlled storage. Maximum 10 MB.':'Images are stored in Supabase Storage. Maximum 5 MB. JPEG, PNG, WebP and GIF supported; SVG blocked. Files are cleaned up when replaced or permanently deleted.'}</p>
+  <p className="upload-note">{type==='cvs'||type==='profiles'?'CV documents are uploaded as PDF files to Supabase Storage. Maximum 10 MB.':'Images are stored in Supabase Storage. Maximum 5 MB. JPEG, PNG, WebP and GIF supported; SVG blocked. Files are cleaned up when replaced or permanently deleted.'}</p>
   <div className="editor-actions"><button type="button" onClick={onCancel}>Cancel</button><button className="save" disabled={saving||!!uploading}>{saving?'Saving…':'Save changes'}</button></div>
  </form>;
 }
