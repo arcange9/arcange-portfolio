@@ -75,3 +75,6 @@
  .site .three-hero{filter:none}
  .site .socials a{display:flex;align-items:center;gap:8px}
 }
+
+.site .skill-filters button small{display:inline-block;margin-left:4px;padding:2px 5px;border:1px solid #ffffff13;border-radius:20px;background:#ffffff08;color:#a1a1aa;font:500 8px 'JetBrains Mono',monospace}
+.site .skill-filters button.active small{border-color:#10b98135;background:#10b98112;color:#a7f3d0}
