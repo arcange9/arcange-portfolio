@@ -5,6 +5,7 @@ import './styles.css';
 import './v4.css';
 import './v6.css';
 import './v8.css';
+import './v9.css';
 import { initAnalytics } from './analytics.js';
 
 initAnalytics();
