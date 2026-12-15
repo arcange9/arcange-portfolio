@@ -21,7 +21,7 @@ const colorDefaults={primary:'#10B981',secondary:'#F59E0B',accent:'#10B981',back
 function normalizeValue(key,value){if(key==='technologies')return Array.isArray(value)?value.join(', '):(value||'');if(['featured','published','enabled','active'].includes(key))return value!==false;if(key.endsWith('Date')&&value)return String(value).slice(0,10);return value??'';}
 
 const skillIconSlugMap={
- python:'python',c:'c', 'c++':'cplusplus',java:'java',javascript:'javascript',typescript:'typescript',
+ python:'python',c:'c','c++':'cplusplus','c#':'csharp',java:'java',javascript:'javascript',typescript:'typescript',php:'php',ruby:'ruby',go:'go',rust:'rust',dart:'dart',r:'r',
  html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express','electron.js':'electron',
  mongodb:'mongodb',mysql:'mysql',postgresql:'postgresql',git:'git',github:'github',docker:'docker',
  tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai',figma:'figma',arduino:'arduino',
@@ -30,7 +30,7 @@ const skillIconSlugMap={
  'visual studio code':'visualstudiocode',googlecloud:'googlecloud',aws:'amazonaws',kicad:'kicad'
 };
 function getSkillIconSlug(name,icon){
- const value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase().replace(/^simpleicons:/,'');
+ let value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase();if(value.startsWith('simpleicons:'))value=value.slice(12);else if(value.startsWith('simpleicons/'))value=value.slice(12);
  return /^[a-z0-9-]+$/.test(value)?value:'';
 }
 function SkillLogo({name,icon,size=34}){
@@ -53,8 +53,9 @@ function Editor({type,initial,onSaved,onCancel}){
  }
  async function handlePdfUpload(k,e){
   const file=e.target.files?.[0];e.target.value='';if(!file)return;
-  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Choose a PDF file for your CV.');return;}
-  if(file.size>10*1024*1024){alert('CV PDF must be 10 MB or smaller.');return;}
+  const filename=file.name.toLowerCase();const isPdf=file.type==='application/pdf'||filename.endsWith('.pdf');const isDocx=file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'||filename.endsWith('.docx');
+  if(!isPdf&&!isDocx){alert('Choose a PDF or DOCX file for your CV.');return;}
+  if(file.size>10*1024*1024){alert('CV file must be 10 MB or smaller.');return;}
   setUploading(k);
   try{
    const r=await uploadApi.file(file);set(k,r.url);
@@ -88,16 +89,16 @@ function Editor({type,initial,onSaved,onCancel}){
       <input id={fieldId} type={t} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
       {(imageUpload||pdfUpload)&&<span className="upload-actions">
        {imageUpload&&<label className="upload-btn"><Upload size={14}/>{uploading===k?'Uploading…':'Upload image'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={e=>handleImageUpload(k,e)} disabled={!!uploading} hidden/></label>}
-       {pdfUpload&&<label className="upload-btn"><FileText size={14}/>{uploading===k?'Uploading PDF…':'Upload CV PDF'}<input type="file" accept="application/pdf,.pdf" onChange={e=>handlePdfUpload(k,e)} disabled={!!uploading} hidden/></label>}
+       {pdfUpload&&<label className="upload-btn"><FileText size={14}/>{uploading===k?'Uploading PDF…':'Upload CV file'}<input type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" onChange={e=>handlePdfUpload(k,e)} disabled={!!uploading} hidden/></label>}
        {canClear&&form[k]&&<button type="button" className="clear-image" onClick={()=>set(k,'')} disabled={!!uploading}>Remove</button>}
       </span>}
-      {pdfUpload&&form[k]&&<a className="file-preview-link" href={form[k]} target="_blank" rel="noreferrer">Open currently uploaded PDF ↗</a>}
+      {pdfUpload&&form[k]&&<a className="file-preview-link" href={form[k]} target="_blank" rel="noreferrer">Open uploaded CV file ↗</a>}
       {type==='skills'&&k==='icon'&&<small className="field-help">Enter a Simple Icons slug, e.g. python, react, arduino, mongodb or figma.</small>}
      </div>}
     {type==='skills'&&k==='icon'&&<div className="skill-logo-preview"><SkillLogo name={form.name} icon={form.icon} size={38}/><span>Logo preview for {form.name||'your technology'}</span></div>}
    </div>;
   })}
-  <p className="upload-note">{type==='cvs'||type==='profiles'?'CV documents are uploaded as PDF files to Supabase Storage. Maximum 10 MB.':'Images are stored in Supabase Storage. Maximum 5 MB. JPEG, PNG, WebP and GIF supported; SVG blocked. Files are cleaned up when replaced or permanently deleted.'}</p>
+  <p className="upload-note">{type==='cvs'||type==='profiles'?'CV documents are uploaded as PDF or DOCX files to Supabase Storage. Maximum 10 MB.':'Images are stored in Supabase Storage. Maximum 5 MB. JPEG, PNG, WebP and GIF supported; SVG blocked. Files are cleaned up when replaced or permanently deleted.'}</p>
   <div className="editor-actions"><button type="button" onClick={onCancel}>Cancel</button><button className="save" disabled={saving||!!uploading}>{saving?'Saving…':'Save changes'}</button></div>
  </form>;
 }
