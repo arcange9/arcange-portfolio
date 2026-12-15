@@ -47,6 +47,23 @@ export function getManagedStoragePath(value) {
   }
 }
 
+export async function uploadDocument(buffer, mimeType, folder = 'documents') {
+  requireStorageConfig();
+  if (mimeType !== 'application/pdf') throw Object.assign(new Error('Unsupported document MIME type'), { status: 415 });
+  const filename = crypto.randomBytes(18).toString('hex') + '.pdf';
+  const storagePath = folder + '/' + filename;
+  const endpoint = env.supabaseUrl.replace(/\\/$/, '') + '/storage/v1/object/' + encodeURIComponent(env.supabaseBucket) + '/' + encodeStoragePath(storagePath);
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.supabaseSecretKey, apikey: env.supabaseSecretKey, 'Content-Type': mimeType, 'Cache-Control': '31536000', 'x-upsert': 'false' },
+    body: buffer
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw Object.assign(new Error('Supabase document upload failed' + (detail ? ': ' + detail.slice(0, 240) : '')), { status: response.status >= 400 && response.status < 500 ? response.status : 502 });
+  }
+  return { filename, path: storagePath, url: objectUrl(storagePath) };
+}
 export async function uploadImage(buffer, mimeType, folder = 'images') {
   requireStorageConfig();
   const extension = IMAGE_EXTENSIONS[mimeType];
