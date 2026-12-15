@@ -30,7 +30,7 @@ const skillIconSlugMap={
  'visual studio code':'visualstudiocode',googlecloud:'googlecloud',aws:'amazonaws',kicad:'kicad'
 };
 function getSkillIconSlug(name,icon){
- const value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase().replace(/^simpleicons[:/]/,'');
+ let value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase();if(value.startsWith('simpleicons:'))value=value.slice(12);else if(value.startsWith('simpleicons/'))value=value.slice(12);
  return /^[a-z0-9-]+$/.test(value)?value:'';
 }
 function SkillLogo({name,icon,size=34}){
