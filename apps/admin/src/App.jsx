@@ -1,5 +1,5 @@
 import { useEffect,useMemo,useState } from 'react';
-import { ShieldCheck,LogOut,User,FolderKanban,Wrench,GraduationCap,Award,Image as ImageIcon,FileText,Settings,Link as LinkIcon,Plus,Trash2,Pencil,RefreshCw,Palette,Save,Eye,Upload,History,Archive,RotateCcw,Activity,MousePointerClick,Mail,Download,BarChart3,Inbox,Check,Code2,Download } from 'lucide-react';
+import { ShieldCheck,LogOut,User,FolderKanban,Wrench,GraduationCap,Award,Image as ImageIcon,FileText,Settings,Link as LinkIcon,Plus,Trash2,Pencil,RefreshCw,Palette,Save,Eye,Upload,History,Archive,RotateCcw,Activity,MousePointerClick,Mail,Download,BarChart3,Inbox,Check,Code2 } from 'lucide-react';
 import { API,contentApi,siteApi,uploadApi,auditApi,authApi,analyticsApi,contactApi } from './api';
 import './styles.css';
 const modules=[['Overview','overview',ShieldCheck],['Messages','messages',Inbox],['Profile','profiles',User],['Projects','projects',FolderKanban],['Skills','skills',Wrench],['Education','education',GraduationCap],['Experience','experience',GraduationCap],['Achievements','achievements',Award],['Certificates','certificates',Award],['Media','media',ImageIcon],['CV','cvs',FileText],['Social Links','socials',LinkIcon],['Settings','settings',Settings],['Audit Logs','audit',History],['Trash','trash',Archive]];
