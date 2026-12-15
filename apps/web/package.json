@@ -14,7 +14,8 @@
     "react": "latest",
     "react-dom": "latest",
     "framer-motion": "latest",
-    "lucide-react": "latest"
+    "lucide-react": "latest",
+    "three": "latest"
   },
   "devDependencies": {}
 }
