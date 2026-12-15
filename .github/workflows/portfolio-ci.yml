@@ -1,0 +1,27 @@
+name: Portfolio quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/all-skills-catalog-and-default-view]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install workspace dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build public website and admin panel
+        run: npm run build
+      - name: Check API JavaScript syntax
+        run: find apps/api/src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
