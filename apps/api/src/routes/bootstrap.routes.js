@@ -11,7 +11,42 @@ import SiteSettings from '../models/SiteSettings.js';
 const router = Router();
 router.use(requireAdmin);
 
-const fallbackSkills = ['Python','C','C++','Java','JavaScript','HTML5','CSS3','React.js','Node.js','Express.js','Electron.js','MongoDB','MySQL','SQL','NoSQL'];
+const fallbackSkills = [
+  {name:'Python',category:'Programming Languages',icon:'python'},
+  {name:'C',category:'Programming Languages',icon:'c'},
+  {name:'C++',category:'Programming Languages',icon:'cplusplus'},
+  {name:'Java',category:'Programming Languages',icon:'java'},
+  {name:'JavaScript',category:'Programming Languages',icon:'javascript'},
+  {name:'SQL',category:'Programming Languages',icon:'mysql'},
+  {name:'HTML5',category:'Web Development',icon:'html5'},
+  {name:'CSS3',category:'Web Development',icon:'css3'},
+  {name:'React.js',category:'Web Development',icon:'react'},
+  {name:'Node.js',category:'Web Development',icon:'nodedotjs'},
+  {name:'Express.js',category:'Web Development',icon:'express'},
+  {name:'AI Integration',category:'AI & Machine Learning',icon:'openai'},
+  {name:'Prompt Engineering',category:'AI & Machine Learning',icon:'openai'},
+  {name:'Retrieval-Augmented Generation (RAG)',category:'AI & Machine Learning',icon:'openai'},
+  {name:'MongoDB',category:'Databases',icon:'mongodb'},
+  {name:'MySQL',category:'Databases',icon:'mysql'},
+  {name:'NoSQL',category:'Databases',icon:''},
+  {name:'Arduino',category:'Embedded Systems & IoT',icon:'arduino'},
+  {name:'Embedded Systems',category:'Embedded Systems & IoT',icon:'arduino'},
+  {name:'Embedded Firmware',category:'Embedded Systems & IoT',icon:'arduino'},
+  {name:'LED & LCD Interfacing',category:'Embedded Systems & IoT',icon:'arduino'},
+  {name:'Sensor Integration',category:'Embedded Systems & IoT',icon:'arduino'},
+  {name:'Digital Electronics',category:'Digital Electronics',icon:'arduino'},
+  {name:'Computer Hardware',category:'Computer Hardware',icon:''},
+  {name:'PC Assembly & Configuration',category:'Computer Hardware',icon:''},
+  {name:'Computer Refurbishment',category:'Computer Hardware',icon:''},
+  {name:'SOLIDWORKS (theory)',category:'Design & CAD',icon:'solidworks'},
+  {name:'3D Enclosure Design',category:'Design & CAD',icon:'solidworks'},
+  {name:'Electron.js',category:'Desktop Applications',icon:'electron'},
+  {name:'Git',category:'Developer Tools',icon:'git'},
+  {name:'GitHub',category:'Developer Tools',icon:'github'},
+  {name:'Windows',category:'Operating Systems',icon:'windows'},
+  {name:'Linux',category:'Operating Systems',icon:'linux'},
+  {name:'IT Support & Troubleshooting',category:'IT Support & Troubleshooting',icon:''}
+];
 const fallbackProjects = [
   { title:'Munyarwanda AI', slug:'munyarwanda-ai', category:'AI / RAG', description:'A Kinyarwanda-focused AI project exploring retrieval-augmented generation and AI integration.', published:true, featured:true, status:'completed', technologies:['AI','RAG'] },
   { title:'Arcange AI Assistant', slug:'arcange-ai-assistant', category:'AI / Desktop', description:'A personal AI assistant concept combining desktop software with AI APIs.', published:true, status:'completed', technologies:['AI','Electron.js'] },
@@ -28,6 +63,7 @@ const fallbackSocials = [
 router.post('/current-site', async (req, res, next) => {
   try {
     const created = { profiles:0, projects:0, skills:0, experience:0, socials:0, settings:0 };
+    const updated = { legacySkillCategories:0, defaultTheme:0 };
 
     if (!(await Profile.exists({}))) {
       await Profile.create({
@@ -39,22 +75,30 @@ router.post('/current-site', async (req, res, next) => {
       created.profiles = 1;
     }
 
-    for (const [index, name] of fallbackSkills.entries()) {
-      const result = await Skill.findOneAndUpdate(
-        { name },
-        { $setOnInsert: { name, category:'Technology', level:0, published:true, sortOrder:index + 1 } },
-        { upsert:true, new:true, rawResult:true }
-      );
-      if (result?.lastErrorObject?.updatedExisting === false) created.skills += 1;
+    for (const [index, skill] of fallbackSkills.entries()) {
+      const existing = await Skill.findOne({ name:skill.name });
+      if (!existing) {
+        await Skill.create({
+          ...skill,
+          level:0,
+          published:true,
+          sortOrder:index+1
+        });
+        created.skills += 1;
+      } else if (/^(technology|other)$/i.test(String(existing.category || '').trim())) {
+        existing.category = skill.category;
+        if (!existing.icon && skill.icon) existing.icon = skill.icon;
+        await existing.save();
+        updated.legacySkillCategories += 1;
+      }
     }
 
     for (const project of fallbackProjects) {
-      const result = await Project.findOneAndUpdate(
-        { slug:project.slug },
-        { $setOnInsert: project },
-        { upsert:true, new:true, rawResult:true }
-      );
-      if (result?.lastErrorObject?.updatedExisting === false) created.projects += 1;
+      const existing = await Project.findOne({ slug:project.slug });
+      if (!existing) {
+        await Project.create(project);
+        created.projects += 1;
+      }
     }
 
     if (!(await Experience.exists({ organization:'Ejo Labs — Technology Training Program' }))) {
@@ -62,37 +106,51 @@ router.post('/current-site', async (req, res, next) => {
         organization:'Ejo Labs — Technology Training Program',
         role:'Technology Training',
         type:'Training',
-        description:'Participated in a one-month technology training program, developing practical knowledge around AI integration, Retrieval-Augmented Generation (RAG), software development and collaborative project work.',
+        description:'Participated in a technology training program, developing practical knowledge around AI integration, Retrieval-Augmented Generation (RAG), software development and collaborative project work.',
         published:true
       });
       created.experience = 1;
     }
 
     for (const social of fallbackSocials) {
-      const result = await SocialLink.findOneAndUpdate(
-        { platform:social.platform },
-        { $setOnInsert:social },
-        { upsert:true, new:true, rawResult:true }
-      );
-      if (result?.lastErrorObject?.updatedExisting === false) created.socials += 1;
+      const existing = await SocialLink.findOne({ platform:social.platform });
+      if (!existing) {
+        await SocialLink.create(social);
+        created.socials += 1;
+      }
     }
 
-    if (!(await SiteSettings.exists({}))) {
-      await SiteSettings.create({
+    let siteSettings = await SiteSettings.findOne();
+    if (!siteSettings) {
+      siteSettings = await SiteSettings.create({
         siteName:'Mukamyi Izere Arcange',
         copyrightText:'All rights reserved.',
         copyrightStartYear:new Date().getFullYear(),
         autoUpdateCopyrightYear:true,
         colors:{
-          primary:'#8b5cf6', secondary:'#ff4ecd', accent:'#42e8ff',
-          background:'#070711', surface:'#111120', text:'#f7f7fb', muted:'#aaaabd'
+          primary:'#10B981', secondary:'#F59E0B', accent:'#10B981',
+          background:'#09090B', surface:'#18181B', text:'#F4F4F5', muted:'#A1A1AA'
         }
       });
       created.settings = 1;
+    } else {
+      const colors = siteSettings.colors || {};
+      const isOldDefault = colors.primary?.toLowerCase()==='#8b5cf6' &&
+        colors.secondary?.toLowerCase()==='#ff4ecd' &&
+        colors.accent?.toLowerCase()==='#42e8ff' &&
+        colors.background?.toLowerCase()==='#070711';
+      if (isOldDefault) {
+        siteSettings.colors = {
+          primary:'#10B981', secondary:'#F59E0B', accent:'#10B981',
+          background:'#09090B', surface:'#18181B', text:'#F4F4F5', muted:'#A1A1AA'
+        };
+        await siteSettings.save();
+        updated.defaultTheme = 1;
+      }
     }
 
-    await audit(req,'CREATE','bootstrap','Current website defaults synced into CMS',undefined,{created});
-    res.json({ ok:true, message:'Current website defaults are now available in the CMS.', created });
+    await audit(req,'CREATE','bootstrap','Current website defaults synced into CMS',undefined,{created,updated});
+    res.json({ ok:true, message:'Current website defaults are now available in the CMS.', created, updated });
   } catch (error) { next(error); }
 });
 
