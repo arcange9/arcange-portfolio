@@ -30,3 +30,30 @@
  .dashboard .settings-count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dashboard .settings-order-list{max-width:100%}
 }
+
+.dashboard .backup-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:8px 11px;border:1px solid #10b98140;border-radius:9px;background:#10b98112;color:#a7f3d0;font-size:10px;font-weight:650;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.dashboard .backup-btn:hover{transform:translateY(-2px);border-color:#10b98188;background:#10b9811f}
+.dashboard .system-health{margin-top:16px;padding:20px;border:1px solid #ffffff13;border-radius:15px;background:linear-gradient(145deg,#17171b,#101013);box-shadow:0 12px 35px #0003}
+.dashboard .system-health-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.dashboard .system-health-heading .eyebrow{margin:0;color:#6ee7b7;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.13em}
+.dashboard .system-health-heading h3{margin:5px 0;color:#f4f4f5;font:750 18px 'Inter',sans-serif;letter-spacing:-.035em}
+.dashboard .system-health-heading small{color:#85858e;font-size:10px}
+.dashboard .system-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dashboard .system-health-grid article{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid #ffffff12;border-radius:10px;background:#09090b99}
+.dashboard .system-health-grid article>div{display:grid;min-width:0;gap:4px;flex:1}
+.dashboard .system-health-grid strong{font-size:11px;color:#e4e4e7}
+.dashboard .system-health-grid small{font-size:9px;color:#85858e;overflow-wrap:anywhere}
+.dashboard .system-health-grid article>b{flex:none;font:500 8px 'JetBrains Mono',monospace}
+.dashboard .health-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#71717a}
+.dashboard .health-dot.online{background:#10b981;box-shadow:0 0 11px #10b98188}
+.dashboard .health-dot.offline{background:#ef4444;box-shadow:0 0 10px #ef444466}
+.dashboard .health-dot.checking{background:#f59e0b;box-shadow:0 0 10px #f59e0b66}
+.dashboard .system-health-grid b.online{color:#6ee7b7}
+.dashboard .system-health-grid b.offline{color:#fca5a5}
+.dashboard .system-health-grid b.checking{color:#fcd34d}
+.dashboard .system-health-footnote{margin:12px 0 0;color:#71717a;font:400 8px 'JetBrains Mono',monospace}
+@media(max-width:600px){
+ .dashboard .system-health{padding:14px}
+ .dashboard .system-health-grid{grid-template-columns:1fr}
+ .dashboard .backup-btn{min-height:34px;padding:7px 8px;font-size:9px}
+}

@@ -157,3 +157,12 @@
  .site .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  .site .showcase-track{grid-auto-columns:92%}
 }
+
+@media(max-width:700px){
+ .site .links.open{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+ .site .links.open a{min-height:40px}
+}
+.site .three-hero-loading{background:radial-gradient(circle,#10b98120 0%,transparent 70%)}
+.site .subpage-loading{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:12px;color:#a1a1aa;text-align:center}
+.site .subpage-loading .loading-mark{color:#10b981;font:800 30px 'Inter',sans-serif}
+.site .subpage-loading p{font-size:11px}
