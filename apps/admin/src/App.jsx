@@ -21,7 +21,7 @@ const colorDefaults={primary:'#10B981',secondary:'#F59E0B',accent:'#10B981',back
 function normalizeValue(key,value){if(key==='technologies')return Array.isArray(value)?value.join(', '):(value||'');if(['featured','published','enabled','active'].includes(key))return value!==false;if(key.endsWith('Date')&&value)return String(value).slice(0,10);return value??'';}
 
 const skillIconSlugMap={
- python:'python',c:'c', 'c++':'cplusplus',java:'java',javascript:'javascript',typescript:'typescript',
+ python:'python',c:'c','c++':'cplusplus','c#':'csharp',java:'java',javascript:'javascript',typescript:'typescript',php:'php',ruby:'ruby',go:'go',rust:'rust',dart:'dart',r:'r',
  html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express','electron.js':'electron',
  mongodb:'mongodb',mysql:'mysql',postgresql:'postgresql',git:'git',github:'github',docker:'docker',
  tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai',figma:'figma',arduino:'arduino',
@@ -30,7 +30,7 @@ const skillIconSlugMap={
  'visual studio code':'visualstudiocode',googlecloud:'googlecloud',aws:'amazonaws',kicad:'kicad'
 };
 function getSkillIconSlug(name,icon){
- const value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase().replace(/^simpleicons:/,'');
+ const value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase().replace(/^simpleicons[:/]/,'');
  return /^[a-z0-9-]+$/.test(value)?value:'';
 }
 function SkillLogo({name,icon,size=34}){
@@ -92,7 +92,7 @@ function Editor({type,initial,onSaved,onCancel}){
        {pdfUpload&&<label className="upload-btn"><FileText size={14}/>{uploading===k?'Uploading PDF…':'Upload CV file'}<input type="file" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx" onChange={e=>handlePdfUpload(k,e)} disabled={!!uploading} hidden/></label>}
        {canClear&&form[k]&&<button type="button" className="clear-image" onClick={()=>set(k,'')} disabled={!!uploading}>Remove</button>}
       </span>}
-      {pdfUpload&&form[k]&&<a className="file-preview-link" href={form[k]} target="_blank" rel="noreferrer">Open currently uploaded PDF ↗</a>}
+      {pdfUpload&&form[k]&&<a className="file-preview-link" href={form[k]} target="_blank" rel="noreferrer">Open uploaded CV file ↗</a>}
       {type==='skills'&&k==='icon'&&<small className="field-help">Enter a Simple Icons slug, e.g. python, react, arduino, mongodb or figma.</small>}
      </div>}
     {type==='skills'&&k==='icon'&&<div className="skill-logo-preview"><SkillLogo name={form.name} icon={form.icon} size={38}/><span>Logo preview for {form.name||'your technology'}</span></div>}
