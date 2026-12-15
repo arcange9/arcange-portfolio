@@ -51,12 +51,12 @@ body{background:var(--arc-bg)!important;color:var(--arc-text);font-family:'Inter
 .site .orb2{width:290px;height:290px;background:radial-gradient(circle,#f59e0b28,transparent 68%);left:-120px;bottom:-40px}
 .site .scene-3d{position:absolute;z-index:1;right:clamp(12px,7vw,110px);top:48%;width:min(39vw,470px);height:min(39vw,470px);min-width:290px;min-height:290px;transform:translateY(-50%);perspective:1100px;pointer-events:none;opacity:.95}
 .site .scene-glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#10b98125 0%,#10b9810c 36%,transparent 70%);filter:blur(18px);opacity:1}
-.site .scene-orbit{position:absolute;left:50%;top:50%;border:1px solid #10b98145;border-radius:50%;transform:translate(-50%,-50%);transform-style:preserve-3d;box-shadow:0 0 32px #10b9810c,inset 0 0 28px #10b98108}
-.site .scene-orbit-one{width:88%;height:42%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-20deg)}
-.site .scene-orbit-two{width:68%;height:72%;border-color:#f59e0b44;transform:translate(-50%,-50%) rotateY(62deg) rotateZ(25deg)}
+.site .scene-orbit{position:absolute;left:50%;top:50%;translate:-50% -50%;border:1px solid #10b98145;border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 32px #10b9810c,inset 0 0 28px #10b98108}
+.site .scene-orbit-one{width:88%;height:42%}
+.site .scene-orbit-two{width:68%;height:72%;border-color:#f59e0b44}
 .site .orbit-node{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--arc-emerald);box-shadow:0 0 18px #10b981aa}
 .site .node-one{top:12%;left:18%}.site .node-two{right:12%;bottom:18%;background:var(--arc-amber);box-shadow:0 0 18px #f59e0baa}.site .node-three{top:18%;right:12%;width:7px;height:7px;background:#d1fae5}
-.site .scene-cube-wrap{position:absolute;left:50%;top:50%;width:142px;height:142px;transform:translate(-50%,-50%);perspective:750px;filter:drop-shadow(0 26px 35px #000b)}
+.site .scene-cube-wrap{position:absolute;left:50%;top:50%;translate:-50% -50%;width:142px;height:142px;perspective:750px;filter:drop-shadow(0 26px 35px #000b)}
 .site .scene-cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(38deg)}
 .site .cube-face{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #34d3998c;background:linear-gradient(145deg,#153b31dd,#0a1714e8);backdrop-filter:blur(12px);box-shadow:inset 0 0 32px #10b98115,0 0 28px #10b98112}
 .site .cube-front{transform:translateZ(71px);font-size:64px;font-weight:850;letter-spacing:-.1em;color:#ecfdf5}
