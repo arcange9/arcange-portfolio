@@ -41,7 +41,7 @@ export default function PortfolioLoader({ style }) {
             <span className="loader-face loader-face-top" />
             <span className="loader-face loader-face-bottom" />
           </div>
-          {PARTICLES.map(index => <i className="loader-particle" key={index} style={{ '--particle-index': index }} />)}
+          {PARTICLES.map(index => <i className="loader-particle" key={index} style={{ '--particle-index': index, '--particle-angle': `${index * 20}deg`, '--particle-delay': `${index * -0.13}s` }} />)}
           <div className="loader-stage-caption loader-stage-caption-top">ARCANGE / DIGITAL SYSTEMS</div>
           <div className="loader-stage-caption loader-stage-caption-bottom">CREATIVE ENGINEERING · 3D EXPERIENCE</div>
         </div>
