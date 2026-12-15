@@ -83,7 +83,7 @@ function Editor({type,initial,onSaved,onCancel}){
    return <div className="editor-field" key={k}>
     <label htmlFor={fieldId}>{l}</label>
     {t==='textarea'?<textarea id={fieldId} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
-    :t==='select'?<select id={fieldId} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}><option value="">Choose a category</option>{(options||[]).map(option=><option key={option} value={option}>{option}</option>)}</select>
+    :t==='select'?<select id={fieldId} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}><option value="">Choose a category</option>{form[k]&&!(options||[]).includes(form[k])&&<option value={form[k]}>{form[k]} (current)</option>}{(options||[]).map(option=><option key={option} value={option}>{option}</option>)}</select>
     :<div className="input-with-upload">
       <input id={fieldId} type={t} value={form[k]} onChange={e=>set(k,e.target.value)} required={r}/>
       {(imageUpload||pdfUpload)&&<span className="upload-actions">
