@@ -23,9 +23,7 @@
 .dashboard .settings-intensity{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;color:#c4c4ca;font-size:11px}
 .dashboard .settings-intensity input{grid-column:1/-1;width:100%;accent-color:#10b981}
 .dashboard .settings-intensity strong{font:500 10px 'JetBrains Mono',monospace;color:#6ee7b7}
-@media(max-width:900px){
- .dashboard .settings-section-toggles{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:900px){.dashboard .settings-section-toggles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
  .dashboard .settings-control-card{padding:14px}
  .dashboard .settings-section-toggles,.dashboard .settings-global-toggles{grid-template-columns:1fr}
