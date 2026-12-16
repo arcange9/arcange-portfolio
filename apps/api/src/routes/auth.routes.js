@@ -9,7 +9,7 @@ import { issueCsrfToken, refreshCsrfToken } from '../middleware/csrf.middleware.
 import { audit } from '../utils/audit.js';
 
 const router = Router();
-const EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const tokenLoginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
