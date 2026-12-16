@@ -7,7 +7,22 @@ export const uploadApi={image:file=>{const form=new FormData();form.append('imag
 export const auditApi={list:(limit=100)=>request(`/api/audit?limit=${encodeURIComponent(limit)}`)};
 export const analyticsApi={summary:(days=30)=>request(`/api/analytics/summary?days=${days}`)};
 export const contactApi={list:()=>request('/api/contact/messages'),markRead:(id,isRead)=>request(`/api/contact/messages/${id}`,{method:'PATCH',body:JSON.stringify({isRead})})};
-export const authApi={logout:()=>request('/api/auth/logout',{method:'POST'})};
+export const authApi={
+ login:async(email,token)=>{
+  const response=await fetch(`${API}/api/auth/token`,{
+   method:'POST',
+   credentials:'include',
+   cache:'no-store',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({email,token})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Unable to sign in. Check your email and access token.');
+  csrfToken=null;
+  return data;
+ },
+ logout:()=>request('/api/auth/logout',{method:'POST'})
+};
 // Bootstrap is intentionally NOT called when merely loading settings. Bootstrap is an explicit setup action only; calling it on every admin navigation can recreate deleted default content.
 export const siteApi={get:async()=>{const rows=await contentApi.list('settings');return rows[0]||null;},save:(id,body)=>id?contentApi.update('settings',id,body):contentApi.create('settings',body)};
 export {API,request};

@@ -126,7 +126,7 @@ Vercel rewrite rules send these page requests to the React application so direct
 - Node.js 22 or a compatible modern Node.js release.
 - npm with workspace support.
 - A MongoDB database for the API.
-- Google OAuth credentials for admin authentication.
+- A private random Admin access token configured on the API host.
 - Supabase Storage credentials if you need to upload images or CV documents.
 
 ### 1. Clone and install
@@ -147,10 +147,9 @@ Required API variables:
 |---|---|
 | `MONGODB_URI` | MongoDB connection string |
 | `SESSION_SECRET` | Long, random session-signing secret |
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret |
-| `ADMIN_EMAIL` | The single authorized admin email address |
-| `API_URL` | Public API base URL used for OAuth callback configuration |
+| `ADMIN_EMAIL` | The single authorized Admin email address (`mukamyiizerearcange@gmail.com`) |
+| `ADMIN_ACCESS_TOKEN` | Private sign-in token; at least 32 characters, stored only in the API host's secret environment settings |
+| `API_URL` | Public API base URL used by the service and optional OAuth callback |
 
 Other API settings:
 
@@ -191,23 +190,26 @@ For production, set `VITE_API_URL` to:
 https://arcange-portfolio-api.onrender.com
 ```
 
-### 4. Configure Google OAuth
+### 4. Configure Admin token sign-in
 
-In Google Cloud Console, configure the OAuth consent screen and OAuth client.
+The Admin dashboard uses the configured email and a private access token. The token is checked by the API and is never placed in frontend code, committed to Git, or stored in browser local storage.
 
-Register this authorized redirect URI for the API:
+Generate a fresh random token locally with Node.js:
 
-```text
-https://arcange-portfolio-api.onrender.com/api/auth/google/callback
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-For local development, also register the callback matching your local `API_URL`, for example:
+Set these values in Render → your API service → Environment:
 
-```text
-http://localhost:5000/api/auth/google/callback
-```
+- `ADMIN_EMAIL=mukamyiizerearcange@gmail.com`
+- `ADMIN_ACCESS_TOKEN` = the newly generated token
 
-The account email must match `ADMIN_EMAIL`. The backend rejects other Google accounts.
+The token must be at least 32 characters. Keep it private and do not commit it to `.env.example`, GitHub, or frontend environment variables. The login endpoint rate-limits failed attempts, uses a constant-time token comparison, rotates the server session after sign-in, and uses the existing CSRF protection for Admin actions.
+
+For local development, put the same two variables in your untracked `apps/api/.env` file. Never use a token that has been shared in a chat or public place; generate a fresh one.
+
+Google OAuth is optional and can be re-enabled by setting `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the API host. If enabled, register `{API_URL}/api/auth/google/callback` as its authorized redirect URI.
 
 ### 5. Run the applications
 
@@ -284,9 +286,9 @@ A healthy response reports `ok: true` and `database: "connected"`.
 
 ## Security notes
 
-- Do not commit `.env`, `.env.local`, OAuth secrets, database credentials or Supabase secret keys.
+- Do not commit `.env`, `.env.local`, Admin access tokens, OAuth secrets, database credentials or Supabase secret keys.
 - Keep Supabase secret credentials on the server only. Never prefix them with `VITE_`.
-- Admin routes require an authenticated, authorized Google account.
+- Admin routes require an authenticated session for the configured Admin email. Token sign-in is rate-limited; access tokens are compared in constant time and kept server-side.
 - State-changing admin requests use CSRF protection.
 - Sessions are stored in MongoDB.
 - The API uses request rate limits, security headers and origin checks.
