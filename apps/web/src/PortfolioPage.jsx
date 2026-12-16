@@ -30,7 +30,7 @@ function EmptyState({title,text}) { return <div className="subpage-empty"><h3>{t
 
 export default function PortfolioPage({
   page, enabled = true, profile = {}, skills = [], projects = [], education = [], experience = [],
-  achievements = [], certificates = [], gallery = [], socials = [], resumeUrl = '', onSelectProject,
+  achievements = [], certificates = [], gallery = [], socials = [], resumeUrl = '', cvDownloadUrl = '', cvDownloadName = 'Mukamyi-Izere-Arcange-CV.pdf', onSelectProject,
   onPreviewImage, contactForm
 }) {
   const [skillFilter,setSkillFilter] = useState('All');
@@ -55,7 +55,7 @@ export default function PortfolioPage({
 
       {page === 'about' && <section className="subpage-about">
         <div className="subpage-about-copy"><h2>{profile.title || 'Software, AI and Computer Systems'}</h2><p>{profile.longBio || profile.shortBio || 'I am focused on programming, web development, AI, databases and computer systems. This portfolio brings together my projects, technical interests and learning journey.'}</p>{profile.shortBio && profile.longBio && <p>{profile.shortBio}</p>}
-          <div className="subpage-facts">{profile.location && <span><MapPin size={15}/>{profile.location}</span>}{profile.email && <a href={'mailto:' + profile.email}><Mail size={15}/>{profile.email}</a>}{resumeUrl && <a href={resumeUrl+(resumeUrl.includes('?')?'&':'?')+'download='+encodeURIComponent('Mukamyi-Izere-Arcange-CV')} download={/\\.docx(?:\\?|$)/i.test(resumeUrl)?'Mukamyi-Izere-Arcange-CV.docx':'Mukamyi-Izere-Arcange-CV.pdf'}>Download CV <ArrowUpRight size={15}/></a>}</div>
+          <div className="subpage-facts">{profile.location && <span><MapPin size={15}/>{profile.location}</span>}{profile.email && <a href={'mailto:' + profile.email}><Mail size={15}/>{profile.email}</a>}{resumeUrl && <a href={cvDownloadUrl || resumeUrl} download={cvDownloadName}>Download CV <ArrowUpRight size={15}/></a>}</div>
         </div>
         <div className="subpage-founder-note"><strong>Founder & CEO — Umusingi Labs</strong><span>An early-stage technology venture focused on building in AI, machine learning and software engineering.</span></div><div className="subpage-feature-grid"><article><Code2/><h3>Software</h3><p>Programming, web and desktop application development.</p></article><article><Bot/><h3>AI & data</h3><p>AI integration, RAG concepts and database technologies.</p></article><article><Wrench/><h3>Computer hardware</h3><p>PC assembly, refurbishment, hardware troubleshooting and system architecture.</p></article><article><ImageIcon/><h3>Electronics & embedded</h3><p>Digital electronics, Arduino, sensors, firmware and enclosure design.</p></article></div>
       </section>}
