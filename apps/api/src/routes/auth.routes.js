@@ -28,6 +28,11 @@ function publicUser(user) {
   return { id: user.id, name: user.name, email: user.email, photo: user.photo, role: user.role };
 }
 
+router.get('/providers', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ google: Boolean(env.googleClientId && env.googleClientSecret), token: true });
+});
+
 router.post('/token', tokenLoginLimiter, async (req, res, next) => {
   try {
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
