@@ -1,0 +1,55 @@
+
+/* Full biography, hardware identity, six skill cards and portfolio photo gallery */
+.site .about-copy,.site .about-hardware-copy{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;max-width:780px;font-size:13px;line-height:1.9;color:#c4c4cc}
+.site .about-hardware-copy{margin-top:12px;color:#a1a1aa}
+.site .about-founder{display:flex;align-items:center;gap:12px;margin:18px 0;padding:13px 15px;border:1px solid #10b98138;border-radius:12px;background:linear-gradient(110deg,#10b98112,#f59e0b08)}
+.site .founder-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #10b98155;border-radius:10px;background:#10b98115;color:#a7f3d0;font:800 12px 'JetBrains Mono',monospace}
+.site .about-founder strong,.site .about-founder small{display:block}
+.site .about-founder strong{color:#d1fae5;font-size:11px;letter-spacing:.01em}
+.site .about-founder small{margin-top:4px;color:#a1a1aa;font-size:9px;line-height:1.5}
+.site .hero-founder-role{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 10px;border:1px solid #10b98148;border-radius:999px;background:#10b98112;color:#a7f3d0;font:600 9px 'JetBrains Mono',monospace;letter-spacing:.04em}
+.site .feature-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.site .feature-row>div{min-width:0;padding:14px}
+.site .feature-row>div svg{width:18px;height:18px}
+.site .feature-row>div strong{font-size:12px}
+.site .feature-row>div span{font-size:9px;line-height:1.5}
+.site .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.site .skill{min-width:0;min-height:116px;padding:14px}
+.site .skill-logo{display:inline-grid;position:relative;place-items:center;overflow:hidden;width:34px;height:34px;flex:none;border:1px solid #10b98135;border-radius:9px;background:#0c1712;color:#6ee7b7}
+.site .skill-logo b{font:700 12px 'JetBrains Mono',monospace}
+.site .skill-logo img{position:absolute;inset:6px;width:22px;height:22px;object-fit:contain;filter:brightness(0) saturate(100%) invert(77%) sepia(43%) saturate(615%) hue-rotate(101deg) brightness(92%) contrast(89%)}
+.site .home-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0}
+.site .home-gallery-photo{position:relative;display:block;min-width:0;aspect-ratio:4/3;padding:0;overflow:hidden;border:1px solid #ffffff17;border-radius:13px;background:#121215;text-align:left;cursor:zoom-in}
+.site .home-gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease,filter .35s}
+.site .home-gallery-photo:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.site .home-gallery-photo span{position:absolute;left:0;right:0;bottom:0;padding:22px 11px 10px;background:linear-gradient(transparent,#050607df);color:#f4f4f5;font-size:10px;font-weight:650}
+.site .home-gallery-photo small{position:absolute;top:9px;right:9px;padding:4px 6px;border:1px solid #ffffff26;border-radius:6px;background:#07090ac9;color:#d1fae5;font:500 8px 'JetBrains Mono',monospace}
+.site .gallery-empty{padding:15px;border:1px dashed #ffffff20;border-radius:10px;color:#a1a1aa;font-size:10px}
+.site .subpage-founder-note{display:grid;gap:5px;margin:16px 0;padding:13px 15px;border:1px solid #10b98135;border-radius:10px;background:#10b9810b}
+.site .subpage-founder-note strong{color:#a7f3d0;font-size:11px}
+.site .subpage-founder-note span{color:#a1a1aa;font-size:10px;line-height:1.55}
+.site .subpage-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.site .subpage-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.site .subpage-gallery-photo{position:relative;display:block;aspect-ratio:4/3;min-width:0;padding:0;overflow:hidden;border:1px solid #ffffff17;border-radius:13px;background:#121215;text-align:left;cursor:zoom-in}
+.site .subpage-gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.site .subpage-gallery-photo:hover img{transform:scale(1.045)}
+.site .subpage-gallery-photo span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,#050607de);color:#f4f4f5;font-size:10px;font-weight:650}
+.site .subpage-gallery-photo small{position:absolute;top:8px;right:8px;color:#d1fae5;font:500 8px 'JetBrains Mono',monospace}
+.site .about-layout{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:start}
+@media(max-width:900px){
+ .site .about-layout{grid-template-columns:1fr}
+ .site .home-gallery-grid,.site .subpage-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .site .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .feature-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .home-gallery-grid,.site .subpage-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .site .subpage-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .about-copy,.site .about-hardware-copy{font-size:12px;line-height:1.8}
+}
+@media(max-width:430px){
+ .site .home-gallery-grid,.site .subpage-gallery-grid{grid-template-columns:1fr}
+ .site .feature-row{grid-template-columns:1fr 1fr}
+ .site .subpage-feature-grid{grid-template-columns:1fr 1fr}
+ .site .hero-founder-role{font-size:8px}
+}
