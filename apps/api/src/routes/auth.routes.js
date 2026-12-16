@@ -7,9 +7,9 @@ import { requireAuth } from '../middleware/auth.middleware.js';
 import { env } from '../config/environment.js';
 import { issueCsrfToken, refreshCsrfToken } from '../middleware/csrf.middleware.js';
 import { audit } from '../utils/audit.js';
+import { isValidEmailAddress } from '../utils/validation.js';
 
 const router = Router();
-const EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 const tokenLoginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -45,7 +45,7 @@ router.post('/token', tokenLoginLimiter, async (req, res, next) => {
     const token = typeof req.body?.token === 'string' ? req.body.token : '';
     const validToken = tokenMatches(token);
 
-    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || email !== env.adminEmail || !validToken) {
+    if (!isValidEmailAddress(email) || email !== env.adminEmail || !validToken) {
       return res.status(401).json({ error: 'Invalid email or access token.' });
     }
 
