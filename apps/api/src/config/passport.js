@@ -13,12 +13,26 @@ export function configurePassport() {
       try {
         const email = profile.emails?.[0]?.value?.trim().toLowerCase();
         if (!email || email !== env.adminEmail) return done(null, false, { message: 'Unauthorized admin account' });
-        const user = await User.findOneAndUpdate(
-          { email },
-          { googleId: profile.id, name: profile.displayName, photo: profile.photos?.[0]?.value, lastLogin: new Date(), role: 'SUPER_ADMIN', isActive: true },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
-        );
-        if (!user.isActive) return done(null, false, { message: 'Account disabled' });
+        let user = await User.findOne({ email });
+        if (user && !user.isActive) return done(null, false, { message: 'Account disabled' });
+        if (user) {
+          user.googleId = profile.id;
+          user.name = profile.displayName || user.name;
+          user.photo = profile.photos?.[0]?.value || user.photo;
+          user.lastLogin = new Date();
+          user.role = 'SUPER_ADMIN';
+          await user.save();
+        } else {
+          user = await User.create({
+            email,
+            googleId: profile.id,
+            name: profile.displayName || email,
+            photo: profile.photos?.[0]?.value,
+            role: 'SUPER_ADMIN',
+            isActive: true,
+            lastLogin: new Date()
+          });
+        }
         return done(null, user);
       } catch (error) { return done(error); }
     }));
