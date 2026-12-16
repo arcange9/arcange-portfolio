@@ -1,4 +1,6 @@
 /* Minimal premium cursor: a crisp dot with a gently-following ring. */
+.site:has(.cursor-fx){cursor:none}
+.site:has(.cursor-fx) input,.site:has(.cursor-fx) textarea,.site:has(.cursor-fx) select,.site:has(.cursor-fx) [contenteditable="true"]{cursor:text}
 .site:has(.cursor-fx) a,
 .site:has(.cursor-fx) button,
 .site:has(.cursor-fx) [role="button"],
