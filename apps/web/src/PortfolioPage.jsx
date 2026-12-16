@@ -14,7 +14,7 @@ const TITLES = {
   contact: ['Contact', 'Ways to connect, ask a question or discuss a collaboration.']
 };
 const SOCIAL_ICONS = {github:'github',instagram:'instagram',telegram:'telegram',facebook:'facebook',linkedin:'linkedin',youtube:'youtube',x:'x',twitter:'x',whatsapp:'whatsapp',tiktok:'tiktok',discord:'discord',reddit:'reddit',medium:'medium',threads:'threads'};
-const TECH_ICONS = {python:'python',c:'c','c++':'cplusplus',java:'java',javascript:'javascript',html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express',mongodb:'mongodb',mysql:'mysql',arduino:'arduino',electron:'electron','electron.js':'electron',git:'git',github:'github',windows:'windows',linux:'linux',solidworks:'solidworks',figma:'figma',tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai'};
+const TECH_ICONS = {python:'python',c:'c','c++':'cplusplus',java:'java',javascript:'javascript',html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express',mongodb:'mongodb',mysql:'mysql',arduino:'arduino',electron:'electron','electron.js':'electron',git:'git',github:'github',windows:'windows',linux:'linux',solidworks:'solidworks',figma:'figma',tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai','ai integration':'openai','prompt engineering':'openai'};
 function validSlug(value) { return /^[a-z0-9-]+$/.test(value || '') ? value : ''; }
 function SkillLogo({item}) {
   let slug = String(item.icon || TECH_ICONS[String(item.name || '').trim().toLowerCase()] || '').toLowerCase();
