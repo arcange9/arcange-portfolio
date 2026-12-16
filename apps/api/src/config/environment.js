@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-const required = ['MONGODB_URI', 'SESSION_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'ADMIN_EMAIL', 'API_URL'];
+const required = ['MONGODB_URI', 'SESSION_SECRET', 'ADMIN_EMAIL', 'ADMIN_ACCESS_TOKEN', 'API_URL'];
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -10,6 +10,7 @@ export const env = {
   googleClientId: process.env.GOOGLE_CLIENT_ID,
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
   adminEmail: process.env.ADMIN_EMAIL?.trim().toLowerCase(),
+  adminAccessToken: process.env.ADMIN_ACCESS_TOKEN,
   apiUrl: process.env.API_URL || 'http://localhost:5000',
   webUrl: process.env.WEB_URL || 'http://localhost:5173',
   adminUrl: process.env.ADMIN_URL || 'http://localhost:5174',
@@ -22,4 +23,7 @@ export const env = {
 export function validateEnvironment() {
   const missing = required.filter((key) => !process.env[key]);
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+  if (String(process.env.ADMIN_ACCESS_TOKEN || '').length < 32) {
+    throw new Error('ADMIN_ACCESS_TOKEN must be at least 32 characters. Generate a fresh random token and store it only in the API host secret settings.');
+  }
 }
