@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { blockMongoOperators } from '../src/middleware/mongo-input.middleware.js';
+import { isValidEmailAddress, validateContentPayload } from '../src/utils/validation.js';
 
 function invoke(request) {
   let nextCalled = false;
@@ -53,4 +54,22 @@ test('rejects excessively nested objects', () => {
   const result = invoke({ body: nested, query: {} });
   assert.equal(result.nextCalled, false);
   assert.equal(result.statusCode, 400);
+});
+
+test('accepts a normal email and rejects malformed or oversized values', () => {
+  assert.equal(isValidEmailAddress('admin@example.com'), true);
+  assert.equal(isValidEmailAddress('not-an-email'), false);
+  assert.equal(isValidEmailAddress('admin@localhost'), false);
+  assert.equal(isValidEmailAddress({ $ne: null }), false);
+  assert.equal(isValidEmailAddress('a'.repeat(250) + '@example.com'), false);
+});
+
+test('rejects object-shaped values for string content fields', () => {
+  assert.throws(() => validateContentPayload('profiles', { name: { $ne: null } }), /name must be a string/);
+  assert.throws(() => validateContentPayload('profiles', { name: ['unexpected'] }), /name must be a string/);
+});
+
+test('accepts correctly typed profile and structured settings fields', () => {
+  assert.doesNotThrow(() => validateContentPayload('profiles', { name: 'Arcange', email: 'admin@example.com' }));
+  assert.doesNotThrow(() => validateContentPayload('settings', { colors: { primary: '#10B981' } }));
 });
