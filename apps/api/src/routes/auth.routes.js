@@ -9,6 +9,7 @@ import { issueCsrfToken, refreshCsrfToken } from '../middleware/csrf.middleware.
 import { audit } from '../utils/audit.js';
 
 const router = Router();
+const EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 const tokenLoginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -16,6 +17,9 @@ const tokenLoginLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many sign-in attempts. Wait 15 minutes before trying again.' }
 });
+
+const googleStartLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many Google sign-in attempts. Please try again later.' } });
+const googleCallbackLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many Google sign-in callbacks. Please try again later.' } });
 
 function tokenMatches(candidate) {
   if (typeof candidate !== 'string' || !candidate || candidate.length > 512 || !env.adminAccessToken) return false;
@@ -34,12 +38,14 @@ router.get('/providers', (_req, res) => {
 });
 
 router.post('/token', tokenLoginLimiter, async (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  res.set('Pragma', 'no-cache');
   try {
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const token = typeof req.body?.token === 'string' ? req.body.token : '';
     const validToken = tokenMatches(token);
 
-    if (!email || email !== env.adminEmail || !validToken) {
+    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email) || email !== env.adminEmail || !validToken) {
       return res.status(401).json({ error: 'Invalid email or access token.' });
     }
 
@@ -77,7 +83,7 @@ router.post('/token', tokenLoginLimiter, async (req, res, next) => {
   }
 });
 
-router.get('/google', (req, res, next) => {
+router.get('/google', googleStartLimiter, (req, res, next) => {
   if (!env.googleClientId || !env.googleClientSecret) {
     return res.status(404).json({ error: 'Google sign-in is not enabled.' });
   }
@@ -88,7 +94,7 @@ router.get('/google', (req, res, next) => {
   })(req, res, next);
 });
 
-router.get('/google/callback', (req, res, next) => {
+router.get('/google/callback', googleCallbackLimiter, (req, res, next) => {
   if (!env.googleClientId || !env.googleClientSecret) {
     return res.redirect(env.adminUrl.replace(/\/$/, '') + '/?error=google-disabled');
   }
