@@ -67,7 +67,7 @@ The separate admin application provides content-management tools for:
 - Audit logs, content revisions and Trash.
 - JSON content backup.
 
-Admin access uses Google OAuth and an authorized-email allowlist. Only the configured admin email is allowed to sign in.
+Admin access supports Google OAuth when configured and private access-token sign-in. Both methods are restricted to the configured authorized Admin email.
 
 ### Backend API
 
@@ -75,7 +75,7 @@ The API provides:
 
 - Public portfolio content.
 - Authenticated content-management endpoints.
-- Google OAuth session handling.
+- Google OAuth and private access-token session handling.
 - MongoDB-backed session storage.
 - Image and document upload endpoints.
 - Contact-message submission and admin inbox endpoints.
@@ -94,7 +94,7 @@ Uploaded images are limited to 5 MB and supported image formats. CV document upl
 | Admin frontend | React, Vite, Lucide React |
 | Backend | Node.js, Express |
 | Database and sessions | MongoDB, Mongoose, connect-mongo |
-| Authentication | Passport.js, Google OAuth 2.0 |
+| Authentication | Passport.js, Google OAuth 2.0, private access-token sign-in |
 | Security | Helmet, CORS allowlisting, CSRF protection, rate limiting, secure sessions |
 | Media storage | Supabase Storage |
 | Public/admin hosting | Vercel |
@@ -192,7 +192,7 @@ https://arcange-portfolio-api.onrender.com
 
 ### 4. Configure Admin token sign-in
 
-The Admin dashboard uses the configured email and a private access token. The token is checked by the API and is never placed in frontend code, committed to Git, or stored in browser local storage.
+The Admin dashboard offers two sign-in methods: Google OAuth when the API has `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, or the private access-token form. Both methods are restricted to `ADMIN_EMAIL`. The token is checked by the API and is never placed in frontend code, committed to Git, or stored in browser local storage.
 
 Generate a fresh random token locally with Node.js:
 
