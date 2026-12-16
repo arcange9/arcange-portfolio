@@ -8,8 +8,8 @@ function bad(message){throw Object.assign(new Error(message),{status:400});}
 function validDate(value,field){if(value&&Number.isNaN(Date.parse(String(value))))bad(`${field} must be a valid date`);}
 function validateColors(colors){if(!colors||typeof colors!=='object'||Array.isArray(colors))bad('colors must be an object');for(const [key,value] of Object.entries(colors)){if(!['primary','secondary','accent','background','surface','text','muted'].includes(key))bad(`Unknown color: ${key}`);if(typeof value!=='string'||!HEX.test(value))bad(`${key} must be a valid 6-digit hex color`);}}
 
-const SITE_SECTIONS=['about','skills','projects','education','experience','achievements','certificates','contact'];
-const PREVIEW_KEYS=['skills','projects','education','experience','achievements','certificates'];
+const SITE_SECTIONS=['about','skills','projects','gallery','education','experience','achievements','certificates','contact'];
+const PREVIEW_KEYS=['skills','projects','gallery','education','experience','achievements','certificates'];
 function validateSiteControls(value){
  if(!value||typeof value!=='object'||Array.isArray(value))bad('siteControls must be an object');
  const allowed=['sections','sectionOrder','previewCounts','effects','showHero','showFooter','showAllSocials','showTechTicker','showStats'];
@@ -24,7 +24,7 @@ function validateSiteControls(value){
  }
  if(value.previewCounts!==undefined){
   if(!value.previewCounts||typeof value.previewCounts!=='object'||Array.isArray(value.previewCounts))bad('previewCounts must be an object');
-  for(const [key,count] of Object.entries(value.previewCounts)){if(!PREVIEW_KEYS.includes(key))bad('Unknown preview count: '+key);if(!Number.isInteger(Number(count))||Number(count)<1||Number(count)>3)bad(key+' preview count must be between 1 and 3');}
+  for(const [key,count] of Object.entries(value.previewCounts)){if(!PREVIEW_KEYS.includes(key))bad('Unknown preview count: '+key);const maxCount=key==='skills'?6:3;if(!Number.isInteger(Number(count))||Number(count)<1||Number(count)>maxCount)bad(key+' preview count must be between 1 and '+maxCount);}
  }
  if(value.effects!==undefined){
   if(!value.effects||typeof value.effects!=='object'||Array.isArray(value.effects))bad('effects must be an object');
