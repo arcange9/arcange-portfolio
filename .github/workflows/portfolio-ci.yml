@@ -25,3 +25,5 @@ jobs:
         run: npm run build
       - name: Check API JavaScript syntax
         run: find apps/api/src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Run API security regression tests
+        run: npm run test --workspace=@arcange/api

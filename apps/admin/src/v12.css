@@ -21,3 +21,11 @@
  .token-login-form>input,.token-input-row>input{height:44px;font-size:12px}
  .token-login-submit{min-height:45px}
 }
+
+/* Optional Google OAuth sign-in alongside the private token form */
+.google-login-button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:47px;margin:22px 0 0;padding:11px 16px;border:1px solid #ffffff25;border-radius:11px;background:#fff;color:#222;font:650 13px Inter,system-ui,sans-serif;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.google-login-button:hover{transform:translateY(-1px);border-color:#ffffff66;box-shadow:0 8px 26px #0005}
+.google-login-button svg{width:19px;height:19px;flex:none}
+.login-divider{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:var(--muted,#a1a1aa);font-size:9px;font-weight:750;letter-spacing:.12em;white-space:nowrap}
+.login-divider:before,.login-divider:after{content:"";height:1px;flex:1;background:#ffffff1c}
+.google-login-status{margin:17px 0 0;padding:10px 12px;border:1px solid #ffffff1a;border-radius:9px;background:#ffffff08;color:var(--muted,#a1a1aa);font-size:10px;line-height:1.55;text-align:center}
