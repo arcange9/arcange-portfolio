@@ -18,7 +18,7 @@ const tokenLoginLimiter = rateLimit({
 });
 
 function tokenMatches(candidate) {
-  if (typeof candidate !== 'string' || !candidate || !env.adminAccessToken) return false;
+  if (typeof candidate !== 'string' || !candidate || candidate.length > 512 || !env.adminAccessToken) return false;
   const expectedDigest = crypto.createHash('sha256').update(env.adminAccessToken, 'utf8').digest();
   const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
   return crypto.timingSafeEqual(expectedDigest, candidateDigest);
@@ -52,6 +52,7 @@ router.post('/token', tokenLoginLimiter, async (req, res, next) => {
         lastLogin: new Date()
       });
     } else {
+      user.role = 'SUPER_ADMIN';
       user.lastLogin = new Date();
       await user.save();
     }
