@@ -149,7 +149,7 @@ Required API variables:
 | `SESSION_SECRET` | Long, random session-signing secret |
 | `ADMIN_EMAIL` | The single authorized Admin email address (`mukamyiizerearcange@gmail.com`) |
 | `ADMIN_ACCESS_TOKEN` | Private sign-in token; at least 32 characters, stored only in the API host's secret environment settings |
-| `API_URL` | Public API base URL used for OAuth callback configuration |
+| `API_URL` | Public API base URL used by the service and optional OAuth callback |
 
 Other API settings:
 
