@@ -62,6 +62,10 @@
     {
       "source": "/contact",
       "destination": "/index.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false
