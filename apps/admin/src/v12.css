@@ -1,0 +1,23 @@
+
+/* Email + private access-token admin authentication */
+.login-card.token-login-card{width:min(470px,calc(100% - 32px));padding:clamp(24px,5vw,42px)}
+.token-login-form{display:grid;gap:9px;margin:24px 0 0}
+.token-login-form>label{margin-top:7px;color:var(--muted,#a1a1aa);font-size:11px;font-weight:650}
+.token-login-form>input,.token-input-row>input{width:100%;min-width:0;height:46px;padding:0 13px;border:1px solid #ffffff22;border-radius:11px;outline:none;background:#09090bcc;color:#f4f4f5;font:500 13px Inter,system-ui,sans-serif}
+.token-login-form>input:focus,.token-input-row>input:focus{border-color:var(--primary,#10b981);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary,#10b981) 16%,transparent)}
+.token-login-form>input[readonly]{color:#d1fae5;background:#10b9810b}
+.token-input-row{display:flex;align-items:center;gap:7px;min-width:0}
+.token-input-row>input{flex:1}
+.token-visibility{height:40px;min-width:58px;padding:0 10px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff0a;color:#a7f3d0;font-size:10px;font-weight:700;cursor:pointer}
+.token-visibility:hover{border-color:#10b98177;background:#10b98112}
+.token-login-submit{display:flex;align-items:center;justify-content:center;min-height:47px;margin-top:10px;padding:12px 16px;border:1px solid #10b98177;border-radius:11px;background:linear-gradient(110deg,#059669,#10b981);color:#04110c;font-size:12px;font-weight:850;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 34px #10b98123;transition:transform .18s ease,filter .18s ease,opacity .18s ease}
+.token-login-submit:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.token-login-submit:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.token-login-error{margin:4px 0 0;padding:10px 12px;border:1px solid #fb718544;border-radius:9px;background:#fb71840e;color:#fda4af;font-size:11px;line-height:1.5}
+.token-login-hint{margin:13px 0 18px;color:var(--muted,#a1a1aa);font-size:10px;line-height:1.6;text-align:center}
+.token-login-card .back{margin-top:14px}
+@media(max-width:480px){
+ .login-card.token-login-card{padding:24px 19px;border-radius:20px}
+ .token-login-form>input,.token-input-row>input{height:44px;font-size:12px}
+ .token-login-submit{min-height:45px}
+}
