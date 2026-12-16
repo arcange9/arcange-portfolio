@@ -15,9 +15,11 @@ import analyticsRoutes from './routes/analytics.routes.js';
 import publicContactRoutes from './routes/contact.public.routes.js';
 import adminContactRoutes from './routes/contact.admin.routes.js';
 import { requireCsrf } from './middleware/csrf.middleware.js';
+import { blockMongoOperators } from './middleware/mongo-input.middleware.js';
 import { env } from './config/environment.js';
 
 const previewOrigin=/^https:\/\/arcange-portfolio(?:-admin)?-git-[a-z0-9-]+-mukamyiizerearcange-9257s-projects\.vercel\.app$/i;
+const adminPreviewOrigin=/^https:\/\/arcange-portfolio-admin-git-[a-z0-9-]+-mukamyiizerearcange-9257s-projects\.vercel\.app$/i;
 function isAllowedOrigin(origin){
   if(!origin)return false;
   const normalized=origin.replace(/\/$/,'');
@@ -26,7 +28,7 @@ function isAllowedOrigin(origin){
 function isAdminOrigin(origin){
   if(!origin)return false;
   const normalized=origin.replace(/\/$/,'');
-  return normalized===env.adminUrl.replace(/\/$/,'')||previewOrigin.test(normalized);
+  return normalized===env.adminUrl.replace(/\/$/,'')||adminPreviewOrigin.test(normalized);
 }
 
 export function createApp(){
@@ -37,6 +39,7 @@ export function createApp(){
   app.use(cors({origin(origin,callback){callback(null,!origin||isAllowedOrigin(origin))},credentials:true,methods:['GET','POST','PATCH','PUT','DELETE','OPTIONS'],allowedHeaders:['Content-Type','Accept','X-CSRF-Token']}));
   app.use(express.json({limit:'1mb'}));
   app.use(rateLimit({windowMs:15*60*1000,limit:100,standardHeaders:'draft-7',legacyHeaders:false,message:{error:'Too many requests. Please try again later.'}}));
+  app.use(blockMongoOperators);
   app.use(session({secret:env.sessionSecret,resave:false,saveUninitialized:false,store:MongoStore.create({mongoUrl:env.mongoUri,touchAfter:24*3600}),cookie:{httpOnly:true,secure:env.nodeEnv==='production',sameSite:env.nodeEnv==='production'?'none':'lax',maxAge:1000*60*60*8}}));
   app.use(passport.initialize());
   app.use(passport.session());
