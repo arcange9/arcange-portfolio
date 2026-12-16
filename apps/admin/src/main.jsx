@@ -8,6 +8,7 @@ import './v7.css';
 import './v8.css';
 import './v9.css';
 import './v10.css';
+import './v11.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
