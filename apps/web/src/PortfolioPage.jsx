@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Award, Bot, Code2, ExternalLink, GraduationCap, Mail, MapPin, Search, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Award, Bot, Code2, ExternalLink, GraduationCap, Image as ImageIcon, Mail, MapPin, Search, Wrench } from 'lucide-react';
 
 const TITLES = {
   about: ['About', 'A little more about my learning journey and technical interests.'],
@@ -10,6 +10,7 @@ const TITLES = {
   experience: ['Experience', 'Training, practical work and hands-on learning.'],
   achievements: ['Achievements', 'Milestones, recognition and completed activities.'],
   certificates: ['Certificates', 'Credentials and completed learning programmes.'],
+  gallery: ['Photo gallery', 'A collection of moments from hardware, software, electronics and technology projects.'],
   contact: ['Contact', 'Ways to connect, ask a question or discuss a collaboration.']
 };
 const SOCIAL_ICONS = {github:'github',instagram:'instagram',telegram:'telegram',facebook:'facebook',linkedin:'linkedin',youtube:'youtube',x:'x',twitter:'x',whatsapp:'whatsapp',tiktok:'tiktok',discord:'discord',reddit:'reddit',medium:'medium',threads:'threads'};
@@ -29,7 +30,7 @@ function EmptyState({title,text}) { return <div className="subpage-empty"><h3>{t
 
 export default function PortfolioPage({
   page, enabled = true, profile = {}, skills = [], projects = [], education = [], experience = [],
-  achievements = [], certificates = [], socials = [], resumeUrl = '', onSelectProject,
+  achievements = [], certificates = [], gallery = [], socials = [], resumeUrl = '', onSelectProject,
   onPreviewImage, contactForm
 }) {
   const [skillFilter,setSkillFilter] = useState('All');
@@ -54,9 +55,9 @@ export default function PortfolioPage({
 
       {page === 'about' && <section className="subpage-about">
         <div className="subpage-about-copy"><h2>{profile.title || 'Software, AI and Computer Systems'}</h2><p>{profile.longBio || profile.shortBio || 'I am focused on programming, web development, AI, databases and computer systems. This portfolio brings together my projects, technical interests and learning journey.'}</p>{profile.shortBio && profile.longBio && <p>{profile.shortBio}</p>}
-          <div className="subpage-facts">{profile.location && <span><MapPin size={15}/>{profile.location}</span>}{profile.email && <a href={'mailto:' + profile.email}><Mail size={15}/>{profile.email}</a>}{resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer">View CV <ArrowUpRight size={15}/></a>}</div>
+          <div className="subpage-facts">{profile.location && <span><MapPin size={15}/>{profile.location}</span>}{profile.email && <a href={'mailto:' + profile.email}><Mail size={15}/>{profile.email}</a>}{resumeUrl && <a href={resumeUrl+(resumeUrl.includes('?')?'&':'?')+'download='+encodeURIComponent('Mukamyi-Izere-Arcange-CV')} download={/\\.docx(?:\\?|$)/i.test(resumeUrl)?'Mukamyi-Izere-Arcange-CV.docx':'Mukamyi-Izere-Arcange-CV.pdf'}>Download CV <ArrowUpRight size={15}/></a>}</div>
         </div>
-        <div className="subpage-feature-grid"><article><Code2/><h3>Software</h3><p>Programming, web and desktop application development.</p></article><article><Bot/><h3>AI & data</h3><p>AI integration, RAG concepts and database technologies.</p></article><article><Wrench/><h3>Computer systems</h3><p>Embedded systems, electronics, hardware and CAD learning.</p></article></div>
+        <div className="subpage-founder-note"><strong>Founder & CEO — Umusingi Labs</strong><span>An early-stage technology venture focused on building in AI, machine learning and software engineering.</span></div><div className="subpage-feature-grid"><article><Code2/><h3>Software</h3><p>Programming, web and desktop application development.</p></article><article><Bot/><h3>AI & data</h3><p>AI integration, RAG concepts and database technologies.</p></article><article><Wrench/><h3>Computer hardware</h3><p>PC assembly, refurbishment, hardware troubleshooting and system architecture.</p></article><article><ImageIcon/><h3>Electronics & embedded</h3><p>Digital electronics, Arduino, sensors, firmware and enclosure design.</p></article></div>
       </section>}
 
       {page === 'skills' && <section className="subpage-section">
@@ -67,6 +68,10 @@ export default function PortfolioPage({
       {page === 'projects' && <section className="subpage-section">
         <div className="subpage-toolbar"><label><Search size={16}/><input value={projectQuery} onChange={e=>setProjectQuery(e.target.value)} placeholder="Search projects or technologies…" aria-label="Search projects"/></label><select value={projectCategory} onChange={e=>setProjectCategory(e.target.value)} aria-label="Filter project category">{projectCategories.map(category=><option key={category}>{category}</option>)}</select></div>
         {filteredProjects.length ? <div className="subpage-project-grid">{filteredProjects.map((item,index)=><motion.article className="subpage-project-card" key={item._id || item.slug || item.title} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.24,delay:Math.min(index*.02,.2)}}>{item.imageUrl && <img className="subpage-project-image" src={item.imageUrl} alt={item.title || 'Project image'} loading="lazy"/>}<div className="subpage-card-kicker">{item.category || 'PROJECT'}{item.featured && <span>FEATURED</span>}</div><h3>{item.title || item.name}</h3><p>{item.description}</p>{item.technologies?.length>0 && <div className="subpage-tags">{item.technologies.map(tech=><span key={tech}>{tech}</span>)}</div>}<button type="button" onClick={()=>onSelectProject?.(item)}>View project details <ArrowUpRight size={15}/></button></motion.article>)}</div> : <EmptyState title="No matching projects" text="Try another search phrase or project category."/>}
+      </section>}
+
+      {page === 'gallery' && <section className="subpage-section">
+        {gallery.length ? <div className="subpage-gallery-grid">{gallery.map((photo,index)=><button className="subpage-gallery-photo" type="button" key={photo._id||photo.url} onClick={()=>onPreviewImage?.({src:photo.url,alt:photo.alt||photo.name||'Portfolio gallery photo'})}><img src={photo.url} alt={photo.alt||photo.name||'Portfolio gallery photo'} loading="lazy"/><span>{photo.name||'Portfolio photo'}</span><small>{String(index+1).padStart(2,'0')}</small></button>)}</div> : <EmptyState title="Gallery is being prepared" text="Published photos uploaded through Admin → Gallery will appear here."/>}
       </section>}
 
       {page === 'education' && <section className="subpage-section">{education.length ? <div className="subpage-entry-grid">{education.map(item=><article className="subpage-entry-card" key={item._id || item.institution+item.program}><GraduationCap/><p className="subpage-entry-meta">{item.institution}{item.level ? ' · '+item.level : ''}</p><h3>{item.program}</h3><p>{item.startYear || ''}{item.endYear ? ' — '+item.endYear : ''}</p>{item.description && <p>{item.description}</p>}</article>)}</div> : <EmptyState title="Education will appear here" text="Published education entries from the admin panel will be displayed on this page."/>}</section>}
