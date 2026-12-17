@@ -63,6 +63,7 @@ function ImagePreview({item,onClose}){if(!item)return null;return <div className
 function ProjectDetails({item,onClose}){
  if(!item)return null;
  const images=[...new Set([item.imageUrl,...(Array.isArray(item.galleryImages)?item.galleryImages:[])].filter(Boolean))];
+ const galleryImages=images.filter(url=>url!==item.imageUrl);
  return <div className="project-details" role="dialog" aria-modal="true" aria-label={(item.title||'Project')+' details'} onClick={onClose}>
   <article className="project-details-card" onClick={e=>e.stopPropagation()}>
    <button type="button" className="detail-close" onClick={onClose} aria-label="Close project details"><X/></button>
@@ -71,7 +72,7 @@ function ProjectDetails({item,onClose}){
    <h3>{item.title||item.name}</h3>
    <p className="detail-description">{item.description||'No short description available.'}</p>
    {item.fullDescription&&<section className="project-details-section"><h4>Project overview</h4><p>{item.fullDescription}</p></section>}
-   {images.length>1&&<section className="project-details-section"><h4>Project gallery <small>{images.length} images</small></h4><div className="project-details-gallery">{images.map((url,index)=><img key={url+index} src={url} alt={(item.title||'Project')+' image '+(index+1)} loading="lazy"/>)}</div></section>}
+   {galleryImages.length>0&&<section className="project-details-section"><h4>Project gallery <small>{galleryImages.length} images</small></h4><div className="project-details-gallery">{galleryImages.map((url,index)=><img key={url+index} src={url} alt={(item.title||'Project')+' image '+(index+1)} loading="lazy"/>)}</div></section>}
    {item.features?.length>0&&<section className="project-details-section"><h4>Key features</h4><ul>{item.features.map((feature,index)=><li key={feature+index}>{feature}</li>)}</ul></section>}
    {item.challenges&&<section className="project-details-section"><h4>Challenges & implementation</h4><p>{item.challenges}</p></section>}
    {item.outcomes&&<section className="project-details-section"><h4>Results & outcomes</h4><p>{item.outcomes}</p></section>}
