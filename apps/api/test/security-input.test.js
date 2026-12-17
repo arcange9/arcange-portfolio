@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { blockMongoOperators } from '../src/middleware/mongo-input.middleware.js';
 import { isValidEmailAddress, validateContentPayload } from '../src/utils/validation.js';
 import { createDatedUploadFolder } from '../src/utils/storage.js';
+import sharp from 'sharp';
+import { MAX_IMAGE_UPLOAD_BYTES, normalizeUploadedImage } from '../src/utils/image-processing.js';
 
 function invoke(request) {
   let nextCalled = false;
@@ -116,4 +118,67 @@ test('creates safe, shared date folders for gallery and project image batches', 
     name: '2026-12-17', path: 'projects/2026/12/17'
   });
   assert.throws(() => createDatedUploadFolder('../secret', date), /Invalid upload folder/);
+});
+
+test('accepts the 20 MB per-image upload size limit', async () => {
+  assert.equal(MAX_IMAGE_UPLOAD_BYTES, 20 * 1024 * 1024);
+  await assert.rejects(
+    () => normalizeUploadedImage(Buffer.alloc(MAX_IMAGE_UPLOAD_BYTES + 1)),
+    error => error.status === 413
+  );
+});
+
+test('rejects non-image and active SVG uploads', async () => {
+  await assert.rejects(
+    () => normalizeUploadedImage(Buffer.from('not an image')),
+    error => error.status === 415
+  );
+  await assert.rejects(
+    () => normalizeUploadedImage(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1"/></svg>')),
+    error => error.status === 415
+  );
+});
+
+test('normalizes common raster formats to a browser-friendly WebP image', async () => {
+  const source = sharp({
+    create: {
+      width: 4,
+      height: 3,
+      channels: 4,
+      background: { r: 16, g: 185, b: 129, alpha: 1 }
+    }
+  });
+  const png = await source.clone().png().toBuffer();
+  const result = await normalizeUploadedImage(png);
+  assert.equal(result.mimeType, 'image/webp');
+  assert.equal(result.originalFormat, 'png');
+  assert.ok(result.size > 0);
+  const outputMeta = await sharp(result.buffer).metadata();
+  assert.equal(outputMeta.format, 'webp');
+  assert.equal(outputMeta.width, 4);
+  assert.equal(outputMeta.height, 3);
+});
+
+test('normalizes AVIF, GIF, JPEG, TIFF and WebP where the Sharp build supports the encoders', async () => {
+  const source = sharp({
+    create: {
+      width: 3,
+      height: 2,
+      channels: 4,
+      background: { r: 32, g: 120, b: 210, alpha: 1 }
+    }
+  });
+  const fixtures = [
+    ['jpeg', () => source.clone().jpeg().toBuffer()],
+    ['gif', () => source.clone().gif().toBuffer()],
+    ['tiff', () => source.clone().tiff().toBuffer()],
+    ['webp', () => source.clone().webp().toBuffer()],
+    ['avif', () => source.clone().avif().toBuffer()]
+  ];
+  for (const [name, create] of fixtures) {
+    const input = await create();
+    const converted = await normalizeUploadedImage(input);
+    assert.equal(converted.mimeType, 'image/webp', name + ' should become WebP');
+    assert.equal((await sharp(converted.buffer).metadata()).format, 'webp');
+  }
 });
