@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { blockMongoOperators } from '../src/middleware/mongo-input.middleware.js';
 import { isValidEmailAddress, validateContentPayload } from '../src/utils/validation.js';
+import { createDatedUploadFolder } from '../src/utils/storage.js';
 
 function invoke(request) {
   let nextCalled = false;
@@ -72,4 +73,47 @@ test('rejects object-shaped values for string content fields', () => {
 test('accepts correctly typed profile and structured settings fields', () => {
   assert.doesNotThrow(() => validateContentPayload('profiles', { name: 'Arcange', email: 'admin@example.com' }));
   assert.doesNotThrow(() => validateContentPayload('settings', { colors: { primary: '#10B981' } }));
+});
+
+test('accepts education levels as text and keeps skill levels numeric', () => {
+  assert.doesNotThrow(() => validateContentPayload('education', {
+    institution: 'Karenge Adventist Secondary School',
+    program: 'Computer Systems & Architecture — Level 3',
+    level: 'Level 3 (L3)',
+    startYear: 2025,
+    endYear: 2026
+  }));
+  assert.doesNotThrow(() => validateContentPayload('skills', {
+    name: 'Python', category: 'Programming Languages', level: 40
+  }));
+  assert.throws(() => validateContentPayload('skills', {
+    name: 'Python', category: 'Programming Languages', level: 'Intermediate'
+  }), /level must be a whole number/);
+});
+
+test('validates project galleries and rich content arrays', () => {
+  assert.doesNotThrow(() => validateContentPayload('projects', {
+    title: 'Project', slug: 'project', description: 'Short summary',
+    fullDescription: 'Longer project overview',
+    imageUrl: 'https://cdn.example.com/hero.webp',
+    galleryImages: ['https://cdn.example.com/one.webp', 'https://cdn.example.com/two.webp'],
+    technologies: ['React', 'Node.js'],
+    features: ['Admin dashboard', 'Responsive layout'],
+    challenges: 'Integrating the API.',
+    outcomes: 'A working CMS.'
+  }));
+  assert.throws(() => validateContentPayload('projects', {
+    title: 'Project', slug: 'project', galleryImages: ['javascript:alert(1)']
+  }), /must use HTTP or HTTPS/);
+});
+
+test('creates safe, shared date folders for gallery and project image batches', () => {
+  const date = new Date('2026-12-17T10:30:00.000Z');
+  assert.deepEqual(createDatedUploadFolder('gallery', date), {
+    name: '2026-12-17', path: 'gallery/2026/12/17'
+  });
+  assert.deepEqual(createDatedUploadFolder('projects', date), {
+    name: '2026-12-17', path: 'projects/2026/12/17'
+  });
+  assert.throws(() => createDatedUploadFolder('../secret', date), /Invalid upload folder/);
 });
