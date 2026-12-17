@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import SkillLogo from '../../../packages/shared/src/SkillLogo.jsx';
 import { ArrowLeft, ArrowUpRight, Award, Bot, Code2, ExternalLink, GraduationCap, Image as ImageIcon, Mail, MapPin, Search, Wrench } from 'lucide-react';
 
 const TITLES = {
@@ -14,14 +15,6 @@ const TITLES = {
   contact: ['Contact', 'Ways to connect, ask a question or discuss a collaboration.']
 };
 const SOCIAL_ICONS = {github:'github',instagram:'instagram',telegram:'telegram',facebook:'facebook',linkedin:'linkedin',youtube:'youtube',x:'x',twitter:'x',whatsapp:'whatsapp',tiktok:'tiktok',discord:'discord',reddit:'reddit',medium:'medium',threads:'threads'};
-const TECH_ICONS = {python:'python',c:'c','c++':'cplusplus',java:'java',javascript:'javascript',html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express',mongodb:'mongodb',mysql:'mysql',arduino:'arduino',electron:'electron','electron.js':'electron',git:'git',github:'github',windows:'windows',linux:'linux',solidworks:'solidworks',figma:'figma',tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai','ai integration':'openai','prompt engineering':'openai'};
-function validSlug(value) { return /^[a-z0-9-]+$/.test(value || '') ? value : ''; }
-function SkillLogo({item}) {
-  let slug = String(item.icon || TECH_ICONS[String(item.name || '').trim().toLowerCase()] || '').toLowerCase();
-  if (slug.startsWith('simpleicons:') || slug.startsWith('simpleicons/')) slug = slug.slice(12);
-  slug = validSlug(slug);
-  return <span className="subpage-skill-logo" aria-hidden="true"><b>{String(item.name || '?').slice(0,1).toUpperCase()}</b>{slug && <img src={'https://cdn.simpleicons.org/' + slug} alt="" loading="lazy" onError={e => e.currentTarget.remove()}/>}</span>;
-}
 function SocialIcon({name}) {
   const slug = SOCIAL_ICONS[String(name || '').trim().toLowerCase()];
   return <span className="subpage-social-icon" aria-hidden="true">{slug ? <img src={'https://cdn.simpleicons.org/' + slug} alt="" loading="lazy" onError={e => e.currentTarget.remove()}/> : <ExternalLink size={16}/>}</span>;
@@ -62,7 +55,7 @@ export default function PortfolioPage({
 
       {page === 'skills' && <section className="subpage-section">
         <div className="subpage-filters" aria-label="Filter skills">{skillCategories.map(category => <button type="button" key={category} className={skillFilter === category ? 'active' : ''} onClick={() => setSkillFilter(category)}>{category === 'All' ? 'All skills' : category}<small>{category === 'All' ? skills.length : skills.filter(item => (item.category || 'Other') === category).length}</small></button>)}</div>
-        {filteredSkills.length ? <div className="subpage-skill-grid">{filteredSkills.map((item,index) => <motion.article className="subpage-skill-card" key={item._id || item.name} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.22,delay:Math.min(index*.015,.18)}}><div className="subpage-skill-head"><SkillLogo item={item}/><span>{String(index+1).padStart(2,'0')}</span></div><h3>{item.name}</h3><p>{item.category || 'Other'}</p>{item.level > 0 && <div className="subpage-level"><span style={{width:Math.min(100,Math.max(0,Number(item.level)))+'%'}}/></div>}</motion.article>)}</div> : <EmptyState title="No skills in this category" text="Add skills or change the category filter in the Skills section."/>}
+        {filteredSkills.length ? <div className="subpage-skill-grid">{filteredSkills.map((item,index) => <motion.article className="subpage-skill-card" key={item._id || item.name} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.22,delay:Math.min(index*.015,.18)}}><div className="subpage-skill-head"><SkillLogo item={item} className="subpage-skill-logo" size={38}/><span>{String(index+1).padStart(2,'0')}</span></div><h3>{item.name}</h3><p>{item.category || 'Other'}</p>{item.level > 0 && <div className="subpage-level"><span style={{width:Math.min(100,Math.max(0,Number(item.level)))+'%'}}/></div>}</motion.article>)}</div> : <EmptyState title="No skills in this category" text="Add skills or change the category filter in the Skills section."/>}
       </section>}
 
       {page === 'projects' && <section className="subpage-section">
