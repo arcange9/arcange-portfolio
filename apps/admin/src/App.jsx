@@ -26,6 +26,28 @@ async function ensureVerifiedEducationRecords(){
  })();
  try{return await educationSeedPromise;}finally{educationSeedPromise=null;}
 }
+async function ensureProfileCvRecord(resumeUrl){
+ if(!resumeUrl)return null;
+ const entries=await contentApi.list('cvs');
+ const matching=entries.find(item=>item.url===resumeUrl);
+ for(const item of entries){
+  if(item.active!==false&&item.url!==resumeUrl){
+   await contentApi.update('cvs',item._id,{active:false});
+  }
+ }
+ if(matching){
+  if(matching.active===false)await contentApi.update('cvs',matching._id,{active:true});
+  return matching;
+ }
+ const version=(entries.length+1)+'.0';
+ return contentApi.create('cvs',{
+  title:'Curriculum Vitae',
+  url:resumeUrl,
+  version,
+  uploadedAt:new Date().toISOString(),
+  active:true
+ });
+}
 const skillCategories=['Programming Languages','Web Development','AI & Machine Learning','Mobile Applications','Desktop Applications','Databases','Embedded Systems & IoT','Computer Hardware','Networking','Cybersecurity','Cloud & DevOps','Design & CAD','Digital Electronics','Developer Tools','Operating Systems','IT Support & Troubleshooting','Other'];
 
 const starterSkillCatalog=[
@@ -127,6 +149,10 @@ function Editor({type,initial,onSaved,onCancel}){
    if(type==='education'&&body.level!==undefined)body.level=String(body.level).trim();
    for(const k of ['startDate','endDate','issueDate','uploadedAt'])if(body[k]==='')delete body[k];
    if(initial)await contentApi.update(type,initial._id,body);else await contentApi.create(type,body);
+   if(type==='profiles'&&body.resumeUrl){
+    try{await ensureProfileCvRecord(body.resumeUrl);}
+    catch(cvError){alert('Profile saved, but the CV manager could not be updated: '+cvError.message);}
+   }
    onSaved();
   }catch(x){alert(x.message)}finally{setSaving(false);}
  }
@@ -325,15 +351,13 @@ async function handleGalleryBatchUpload(event){
 async function importProfileCv(){
  setBusy(true);
  try{
-  const entries=await contentApi.list('cvs');
-  if(entries.length){alert('CV entries already exist. Use Edit or Add to manage them.');return;}
   const profiles=await contentApi.list('profiles');
   const profile=profiles[0];
-  if(!profile?.resumeUrl){alert('No CV file is saved in Profile → Resume / CV PDF. Upload your PDF or DOCX there first, or use Add in the CV panel.');return;}
-  await contentApi.create('cvs',{title:'Curriculum Vitae',url:profile.resumeUrl,version:'1.0',uploadedAt:new Date().toISOString(),active:true});
+  if(!profile?.resumeUrl){alert('No CV file is saved in Profile → Resume / CV. Upload your PDF or DOCX there first, then save Profile.');return;}
+  await ensureProfileCvRecord(profile.resumeUrl);
   setData(await contentApi.list('cvs'));
-  alert('Your existing profile CV is now available in the CV manager.');
- }catch(error){alert('Unable to import the profile CV: '+error.message);}
+  alert('Your Profile CV is now available in the CV manager and active on the public portfolio.');
+ }catch(error){alert('Unable to sync the Profile CV: '+error.message);}
  finally{setBusy(false);}
 }
 async function syncCurrentWebsiteContent(){
@@ -353,6 +377,11 @@ const load=async()=>{
  try{
   let items=await contentApi.list(type);
   if(type==='education')items=await ensureVerifiedEducationRecords();
+  if(type==='cvs'){
+   const profiles=await contentApi.list('profiles');
+   if(profiles[0]?.resumeUrl)await ensureProfileCvRecord(profiles[0].resumeUrl);
+   items=await contentApi.list('cvs');
+  }
   setData(items);
  }catch(error){
   if(type==='education'){
