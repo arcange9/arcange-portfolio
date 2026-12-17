@@ -66,6 +66,17 @@ export async function uploadDocument(buffer, mimeType, folder = 'documents') {
   }
   return { filename, path: storagePath, url: objectUrl(storagePath) };
 }
+const UPLOAD_SCOPES = new Set(['gallery','projects','profiles','achievements','certificates','portfolio']);
+
+export function createDatedUploadFolder(scope='portfolio', date=new Date()) {
+  const safeScope=String(scope||'portfolio').toLowerCase();
+  if(!UPLOAD_SCOPES.has(safeScope))throw Object.assign(new Error('Invalid upload folder'),{status:400});
+  const year=String(date.getUTCFullYear());
+  const month=String(date.getUTCMonth()+1).padStart(2,'0');
+  const day=String(date.getUTCDate()).padStart(2,'0');
+  return {name:`${year}-${month}-${day}`,path:`${safeScope}/${year}/${month}/${day}`};
+}
+
 export async function uploadImage(buffer, mimeType, folder = 'images') {
   requireStorageConfig();
   const extension = IMAGE_EXTENSIONS[mimeType];

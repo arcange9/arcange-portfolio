@@ -19,12 +19,12 @@ import { deleteStorageObject } from '../utils/storage.js';
 
 const models={profiles:Profile,projects:Project,skills:Skill,education:Education,experience:Experience,achievements:Achievement,certificates:Certificate,socials:SocialLink,media:Media,cvs:CV,settings:SiteSettings};
 const labels={profiles:'Profile',projects:'Project',skills:'Skill',education:'Education',experience:'Experience',achievements:'Achievement',certificates:'Certificate',socials:'Social link',media:'Media',cvs:'CV',settings:'Settings'};
-const storageFields={profiles:['photoUrl','resumeUrl'],projects:['imageUrl'],achievements:['imageUrl'],certificates:['imageUrl'],media:['url'],cvs:['url']};
+const storageFields={profiles:['photoUrl','resumeUrl'],projects:['imageUrl','galleryImages'],achievements:['imageUrl'],certificates:['imageUrl'],media:['url'],cvs:['url']};
 const router=Router();
 function idOr400(id){if(!mongoose.isValidObjectId(id))throw Object.assign(new Error('Invalid item id'),{status:400});return id;}
 function safeSnapshot(item){const value=item.toObject?item.toObject():{...item};delete value._id;delete value.__v;return value;}
 async function cleanupReplacedStorage(){/* Keep replaced objects while a content revision may reference them. Managed storage objects are removed only when their trash revision is permanently deleted. */}
-function snapshotStorageUrls(type,snapshot){return(storageFields[type]||[]).map(field=>snapshot?.[field]).filter(value=>typeof value==='string'&&value.trim());}
+function snapshotStorageUrls(type,snapshot){return(storageFields[type]||[]).flatMap(field=>Array.isArray(snapshot?.[field])?snapshot[field]:[snapshot?.[field]]).filter(value=>typeof value==='string'&&value.trim());}
 
 router.get('/public',async(_req,res,next)=>{try{const[profile,projects,skills,education,experience,achievements,certificates,socials,settings,cvs,gallery]=await Promise.all([Profile.findOne().lean(),Project.find({published:true}).sort({featured:-1,createdAt:-1}).lean(),Skill.find({published:true}).sort({sortOrder:1}).lean(),Education.find({published:true}).sort({startYear:-1}).lean(),Experience.find({published:true}).sort({startDate:-1}).lean(),Achievement.find({published:true}).sort({year:-1}).lean(),Certificate.find({published:true}).sort({issueDate:-1}).lean(),SocialLink.find({enabled:true}).sort({sortOrder:1}).lean(),SiteSettings.findOne().lean(),CV.find({active:true}).sort({uploadedAt:-1,createdAt:-1}).lean(),Media.find({published:true,type:{$in:['gallery','image']}}).sort({createdAt:-1}).lean()]);res.json({profile,projects,skills,education,experience,achievements,certificates,socials,settings,cvs,gallery});}catch(e){next(e);}});
 router.use(requireAdmin);
