@@ -196,8 +196,8 @@ The Render API service needs these private environment variables:
 
 - `ADMIN_EMAIL`: the authorized Admin email address.
 - `ADMIN_ACCESS_TOKEN`: optional at API startup, but required for token login; when configured it must contain at least 32 characters.
-- `API_URL`: the public HTTPS URL of the Render API service.
-- `ADMIN_URL`: the public Admin dashboard URL.
+- `API_URL`: optional on Render; the API uses Render's `RENDER_EXTERNAL_URL` when this is omitted.
+- `WEB_URL` and `ADMIN_URL`: optional for the standard Vercel domains; production defaults are `https://arcange-portfolio.vercel.app` and `https://arcange-portfolio-admin.vercel.app`. Set these only when using custom domains.
 - `MONGODB_URI` and `SESSION_SECRET`: required for the database-backed Admin account and sessions.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: set both to enable Google sign-in. Leave both unset to disable it.
 
@@ -224,7 +224,7 @@ The token must be at least 32 characters. Keep it private and do not commit it t
 
 For local development, put the same two variables in your untracked `apps/api/.env` file. Never use a token that has been shared in a chat or public place; generate a fresh one.
 
-Google OAuth is optional and can be re-enabled by setting `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the API host. If enabled, register `{API_URL}/api/auth/google/callback` as its authorized redirect URI.
+Google OAuth is optional and can be enabled by setting both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the API host. If enabled, register `https://arcange-portfolio-api.onrender.com/api/auth/google/callback` (or `{API_URL}/api/auth/google/callback` when using a custom API URL) as its authorized redirect URI. Render provides `RENDER_EXTERNAL_URL` and runs Node services in production mode by default, so the standard service URL is detected automatically.
 
 ### 5. Run the applications
 
