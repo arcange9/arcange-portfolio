@@ -57,6 +57,6 @@ export function validateContentPayload(type,payload={}){
   if(key==='siteControls')validateSiteControls(value);
   if(key.endsWith('Date')||['issueDate','uploadedAt'].includes(key))validDate(value,key);
  }
- if(type==='skills'&&payload.level!==undefined&&(!Number.isInteger(Number(payload.level))||Number(payload.level)<0||Number(payload.level)>100))bad('Skill level must be 0-100');if(type==='media'&&payload.size!==undefined&&Number(payload.size)>5*1024*1024)bad('Media file is too large');return payload;
+ if(type==='skills'&&payload.level!==undefined&&(!Number.isInteger(Number(payload.level))||Number(payload.level)<0||Number(payload.level)>100))bad('Skill level must be 0-100');if(type==='media'&&payload.size!==undefined&&Number(payload.size)>20*1024*1024)bad('Media file must be 20 MB or smaller');return payload;
 }
 export function validateSafeUrl(value,field='URL'){let url;try{url=new URL(String(value));}catch{bad(`${field} must be a valid URL`);}if(!['https:','http:'].includes(url.protocol))bad(`${field} must use HTTP or HTTPS`);if(url.username||url.password)bad(`${field} cannot contain credentials`);if(url.hostname.length>253)bad(`${field} has an invalid hostname`);return true;}
