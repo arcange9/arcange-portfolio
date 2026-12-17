@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
-const required = ['MONGODB_URI', 'SESSION_SECRET', 'ADMIN_EMAIL', 'API_URL'];
+const required = ['MONGODB_URI', 'SESSION_SECRET', 'ADMIN_EMAIL'];
+const isProduction = process.env.NODE_ENV === 'production' || process.env.RENDER === 'true';
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -11,9 +12,9 @@ export const env = {
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET?.trim(),
   adminEmail: process.env.ADMIN_EMAIL?.trim().toLowerCase(),
   adminAccessToken: process.env.ADMIN_ACCESS_TOKEN?.trim(),
-  apiUrl: process.env.API_URL || 'http://localhost:5000',
-  webUrl: process.env.WEB_URL || 'http://localhost:5173',
-  adminUrl: process.env.ADMIN_URL || 'http://localhost:5174',
+  apiUrl: process.env.API_URL?.trim() || process.env.RENDER_EXTERNAL_URL?.trim() || 'http://localhost:5000',
+  webUrl: process.env.WEB_URL?.trim() || (isProduction ? 'https://arcange-portfolio.vercel.app' : 'http://localhost:5173'),
+  adminUrl: process.env.ADMIN_URL?.trim() || (isProduction ? 'https://arcange-portfolio-admin.vercel.app' : 'http://localhost:5174'),
   uploadDir: process.env.UPLOAD_DIR || 'public/uploads',
   supabaseUrl: process.env.SUPABASE_URL?.trim(),
   supabaseSecretKey: (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim(),
