@@ -53,3 +53,20 @@
  .site .subpage-feature-grid{grid-template-columns:1fr 1fr}
  .site .hero-founder-role{font-size:8px}
 }
+
+/* Every skill has a local fallback mark; a brand SVG replaces it after loading. */
+.site .skill-logo .skill-logo-fallback,
+.site .subpage-skill-logo .skill-logo-fallback{display:block;width:62%;height:62%;flex:none;color:currentColor}
+.site .skill-logo .skill-logo-fallback[hidden],
+.site .subpage-skill-logo .skill-logo-fallback[hidden]{display:none}
+.site .subpage-skill-logo{display:inline-grid;position:relative;place-items:center;overflow:hidden;width:38px;height:38px;flex:none;border:1px solid #10b98135;border-radius:9px;background:#0c1712;color:#6ee7b7}
+.site .subpage-skill-logo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;filter:brightness(0) saturate(100%) invert(77%) sepia(43%) saturate(615%) hue-rotate(101deg) brightness(92%) contrast(89%)}
+@media(max-width:360px){
+ .site .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .site .skill{padding:10px;min-width:0}
+ .site .skill h3{font-size:11px;overflow-wrap:anywhere}
+ .site .skill p{font-size:9px;overflow-wrap:anywhere}
+ .site .subpage-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .site .subpage-skill-card{min-width:0;padding:11px}
+ .site .subpage-skill-card h3{font-size:11px;overflow-wrap:anywhere}
+}
