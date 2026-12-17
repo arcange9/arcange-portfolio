@@ -39,7 +39,7 @@ const FALLBACK_ICONS = {
 };
 
 function normalizeName(value) {
-  return String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');
+  return String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
 function safeSlug(value) {
