@@ -49,7 +49,7 @@ export function validateContentPayload(type,payload={}){
   if(key!=='level'&&STRING_FIELDS.has(key)&&typeof value!=='string')bad(key+' must be a string');
   if(typeof value==='string'){if(value.length>(STRING_LIMITS[key]||5000))bad(key+' is too long');if(URL_FIELDS.has(key)&&value)validateSafeUrl(value,key);if(key==='slug'&&!SLUG.test(value))bad('slug must contain only lowercase letters and numbers and hyphens');if(key==='email'&&value&&!EMAIL.test(value))bad('email must be valid');if(key==='phone'&&value&&!PHONE.test(value))bad('phone contains invalid characters');}
   if(BOOLEAN_FIELDS.has(key)&&typeof value!=='boolean')bad(key+' must be boolean');
-  if(INTEGER_FIELDS.has(key)&&(!Number.isInteger(Number(value))||Number(value)<0||Number(value)>100000))bad(key+' must be a valid non-negative integer');
+  if(INTEGER_FIELDS.has(key)){const maximum=key==='size'&&type==='media'?20*1024*1024:100000;if(!Number.isInteger(Number(value))||Number(value)<0||Number(value)>maximum)bad(key+' must be a valid non-negative integer');}
   if(['technologies','features'].includes(key)&&(!Array.isArray(value)||value.length>40||value.some(v=>typeof v!=='string'||v.length>240)))bad(key+' must be an array of short strings');
   if(key==='galleryImages'&&(!Array.isArray(value)||value.length>30||value.some(v=>typeof v!=='string'||v.length>2048)))bad('galleryImages must be an array of up to 30 image URLs');
   if(key==='galleryImages')for(const url of value)validateSafeUrl(url,'Gallery image URL');
