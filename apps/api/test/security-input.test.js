@@ -120,6 +120,21 @@ test('creates safe, shared date folders for gallery and project image batches', 
   assert.throws(() => createDatedUploadFolder('../secret', date), /Invalid upload folder/);
 });
 
+test('accepts media sizes measured in bytes up to 20 MB', () => {
+  assert.doesNotThrow(() => validateContentPayload('media', {
+    name: 'large image', url: 'https://cdn.example.com/large.webp',
+    type: 'gallery', size: 19 * 1024 * 1024, mimeType: 'image/webp', published: true
+  }));
+  assert.throws(() => validateContentPayload('media', {
+    name: 'too large', url: 'https://cdn.example.com/too-large.webp',
+    type: 'gallery', size: 20 * 1024 * 1024 + 1, mimeType: 'image/webp'
+  }), /Media file must be 20 MB or smaller/);
+  assert.throws(() => validateContentPayload('media', {
+    name: 'fractional size', url: 'https://cdn.example.com/fractional.webp',
+    type: 'gallery', size: 1.5, mimeType: 'image/webp'
+  }), /size must be a valid non-negative integer/);
+});
+
 test('accepts the 20 MB per-image upload size limit', async () => {
   assert.equal(MAX_IMAGE_UPLOAD_BYTES, 20 * 1024 * 1024);
   await assert.rejects(
