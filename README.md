@@ -195,13 +195,13 @@ https://arcange-portfolio-api.onrender.com
 The Render API service needs these private environment variables:
 
 - `ADMIN_EMAIL`: the authorized Admin email address.
-- `ADMIN_ACCESS_TOKEN`: a newly generated random token of at least 32 characters.
+- `ADMIN_ACCESS_TOKEN`: optional at API startup, but required for token login; when configured it must contain at least 32 characters.
 - `API_URL`: the public HTTPS URL of the Render API service.
 - `ADMIN_URL`: the public Admin dashboard URL.
 - `MONGODB_URI` and `SESSION_SECRET`: required for the database-backed Admin account and sessions.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: set both to enable Google sign-in. Leave both unset to disable it.
 
-Do not put the access token or Google client secret in Vite frontend variables or commit them to Git. If the token is shorter than 32 characters or a required server variable is missing, the API will refuse to start and Render will mark the deployment as failed.
+Do not put the access token or Google client secret in Vite frontend variables or commit them to Git. If the token is missing or shorter than 32 characters, token sign-in is disabled while the API and correctly configured Google sign-in can still run. Missing core server settings such as the database URI or session secret will still prevent the API from starting.
 
 The Admin login now displays an API-connection error separately from an explicit Google-disabled status. This makes a failed/unavailable API deployment distinguishable from missing Google OAuth configuration.
 
