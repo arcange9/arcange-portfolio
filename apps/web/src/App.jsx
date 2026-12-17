@@ -1,6 +1,7 @@
 import {lazy,Suspense,useEffect,useMemo,useState} from 'react';
 import {motion} from 'framer-motion';
 import {ArrowDown,ArrowUpRight,Award,Bot,Check,Code2,Cpu,Database,ExternalLink,FileText,GraduationCap,Image as ImageIcon,Mail,MapPin,Menu,MessageCircle,Monitor,Search,Sparkles,X,Send} from 'lucide-react';
+import SkillLogo from '../../../packages/shared/src/SkillLogo.jsx';
 import './styles.css';import './v2.css';import './v3.css';
 import ProjectShowcase from './ProjectShowcase.jsx';
 import PortfolioLoader from './PortfolioLoader.jsx';
@@ -53,9 +54,6 @@ const projectsFallback=[{title:'Munyarwanda AI',category:'AI / RAG',description:
 const socialsFallback=[['GitHub','https://github.com/arcange9'],['Instagram','https://instagram.com/arcangegram'],['Telegram','https://t.me/izerearcange'],['Facebook','https://facebook.com/arcange.froky']];
 const icons=[Bot,Monitor,Sparkles,GraduationCap];
 
-const skillIconSlugMap={python:'python',c:'c','c++':'cplusplus','c#':'csharp',java:'java',javascript:'javascript',typescript:'typescript',php:'php',ruby:'ruby',go:'go',rust:'rust',dart:'dart',r:'r',html5:'html5',css3:'css3','react.js':'react','node.js':'nodedotjs','express.js':'express','electron.js':'electron',mongodb:'mongodb',mysql:'mysql',postgresql:'postgresql',git:'git',github:'github',docker:'docker',tensorflow:'tensorflow',pytorch:'pytorch',openai:'openai',figma:'figma',arduino:'arduino','raspberry pi':'raspberrypi',kotlin:'kotlin',flutter:'flutter',android:'android',swift:'swift',linux:'linux',windows:'windows',ubuntu:'ubuntu',firebase:'firebase',vite:'vite','visual studio code':'visualstudiocode',kicad:'kicad'};
-function skillSlug(name,icon){let value=String(icon||skillIconSlugMap[String(name||'').trim().toLowerCase()]||'').trim().toLowerCase();if(value.startsWith('simpleicons:'))value=value.slice(12);else if(value.startsWith('simpleicons/'))value=value.slice(12);return /^[a-z0-9-]+$/.test(value)?value:'';}
-function SkillLogo({name,icon,size=38}){const slug=skillSlug(name,icon);return <span className="skill-logo" style={{width:size,height:size}}><b>{String(name||'?').slice(0,1).toUpperCase()}</b>{slug&&<img src={'https://cdn.simpleicons.org/'+slug} alt="" loading="lazy" onError={e=>e.currentTarget.remove()}/>}</span>}
 const socialIconSlugMap={github:'github',instagram:'instagram',telegram:'telegram',facebook:'facebook',linkedin:'linkedin',youtube:'youtube',x:'x',twitter:'x',whatsapp:'whatsapp',tiktok:'tiktok',discord:'discord',reddit:'reddit',medium:'medium',threads:'threads'};
 function SocialBrand({name}){const key=String(name||'').trim().toLowerCase();const slug=socialIconSlugMap[key]||socialIconSlugMap[key.replace(/[^a-z]/g,'')];return <span className="social-brand" aria-hidden="true"><MessageCircle size={16}/>{slug&&<img src={'https://cdn.simpleicons.org/'+slug} alt="" loading="lazy" onLoad={e=>{e.currentTarget.previousSibling.style.display='none'}} onError={e=>e.currentTarget.remove()}/>}</span>}
 function ShowMore({expanded,onToggle,count,label,visibleCount=3}){if(count<=visibleCount)return null;return <button type="button" className="section-more" onClick={onToggle}>{expanded?'Show fewer '+label:'View all '+label+' ('+count+')'}</button>}
