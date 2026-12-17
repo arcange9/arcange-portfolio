@@ -13,6 +13,19 @@ const verifiedEducationHistory=[
  {institution:'École Secondaire Kaduha',program:'Secondary 1–3',level:'General Secondary Education',startYear:2022,endYear:2025,description:'Completed Secondary 1 through Secondary 3.',featured:false,published:true},
  {institution:'Karenge Adventist Secondary School',program:'Computer Systems & Architecture — Level 3',level:'Level 3 (L3)',startYear:2025,endYear:2026,description:'Studied Computer Systems & Architecture at Level 3.',featured:true,published:true}
 ];
+let educationSeedPromise=null;
+async function ensureVerifiedEducationRecords(){
+ if(educationSeedPromise)return educationSeedPromise;
+ educationSeedPromise=(async()=>{
+  let items=await contentApi.list('education');
+  const existing=new Set(items.map(item=>String(item.institution||'').trim().toLowerCase()+'|'+String(item.program||'').trim().toLowerCase()));
+  const missing=verifiedEducationHistory.filter(item=>!existing.has(item.institution.toLowerCase()+'|'+item.program.toLowerCase()));
+  for(const item of missing)await contentApi.create('education',item);
+  if(missing.length)items=await contentApi.list('education');
+  return items;
+ })();
+ try{return await educationSeedPromise;}finally{educationSeedPromise=null;}
+}
 const skillCategories=['Programming Languages','Web Development','AI & Machine Learning','Mobile Applications','Desktop Applications','Databases','Embedded Systems & IoT','Computer Hardware','Networking','Cybersecurity','Cloud & DevOps','Design & CAD','Digital Electronics','Developer Tools','Operating Systems','IT Support & Troubleshooting','Other'];
 
 const starterSkillCatalog=[
@@ -129,7 +142,7 @@ function Editor({type,initial,onSaved,onCancel}){
     <label htmlFor={fieldId}>{l}</label>
     <textarea id={fieldId} rows={4} value={form[k]} onChange={e=>set(k,e.target.value)} placeholder="Uploaded image URLs appear here, one per line. You can also paste image URLs."/>
     <label className="upload-btn project-gallery-upload"><ImageIcon size={14}/>{uploading===k?'Uploading images…':'Upload multiple images'}<input type="file" accept={IMAGE_ACCEPT} multiple hidden disabled={!!uploading} onChange={handleProjectGalleryUpload}/></label>
-    <small className="field-help">{String(form[k]||'').split(/\r?\n/).filter(x=>x.trim()).length} gallery images · Maximum 30 · Each image up to 5 MB</small>
+    <small className="field-help">{String(form[k]||'').split(/\r?\n/).filter(x=>x.trim()).length} gallery images · Maximum 30 · Each image up to 20 MB</small>
     {String(form[k]||'').split(/\r?\n/).filter(x=>x.trim()).length>0&&<div className="project-gallery-preview">{String(form[k]).split(/\r?\n/).filter(x=>x.trim()).map((url,index)=><div key={url+index}><img src={url} alt={'Project gallery '+(index+1)} loading="lazy"/><button type="button" onClick={()=>set('galleryImages',String(form.galleryImages).split(/\r?\n/).filter(x=>x.trim()!==url).join('\n'))} aria-label="Remove project image"><Trash2 size={13}/></button></div>)}</div>}
    </div>;
    return <div className="editor-field" key={k}>
@@ -339,12 +352,7 @@ const load=async()=>{
  setBusy(true);
  try{
   let items=await contentApi.list(type);
-  if(type==='education'){
-   const existing=new Set(items.map(item=>String(item.institution||'').trim().toLowerCase()+'|'+String(item.program||'').trim().toLowerCase()));
-   const missing=verifiedEducationHistory.filter(item=>!existing.has(item.institution.toLowerCase()+'|'+item.program.toLowerCase()));
-   for(const item of missing)await contentApi.create('education',item);
-   if(missing.length)items=await contentApi.list('education');
-  }
+  if(type==='education')items=await ensureVerifiedEducationRecords();
   setData(items);
  }catch(error){
   if(type==='education'){
