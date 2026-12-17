@@ -60,7 +60,29 @@ function ShowMore({expanded,onToggle,count,label,visibleCount=3}){if(count<=visi
 
 function Section({id,eyebrow,title,children,visible=true,order=10,animated=true}){if(!visible)return null;const motionAllowed=animated&&!(typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);return <motion.section id={id} className="section section-anchor" style={{order}} initial={motionAllowed?{opacity:0,y:34}:false} whileInView={motionAllowed?{opacity:1,y:0}:undefined} viewport={{once:true,amount:0.12}} transition={{duration:0.65,ease:[0.22,1,0.36,1]}}><div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div><span className="section-line"/></div>{children}</motion.section>}
 function ImagePreview({item,onClose}){if(!item)return null;return <div className="image-preview-modal" role="dialog" aria-modal="true" onClick={onClose}><div className="image-preview-shell" onClick={e=>e.stopPropagation()}><button className="image-preview-close" onClick={onClose} aria-label="Close image preview"><X size={20}/></button><img src={item.src} alt={item.alt}/><p>{item.alt}</p></div></div>}
-function ProjectDetails({item,onClose}){if(!item)return null;return <div className="project-details" role="dialog" aria-modal="true" onClick={onClose}><article className="project-details-card" onClick={e=>e.stopPropagation()}><button className="detail-close" onClick={onClose} aria-label="Close project details"><X/></button>{item.imageUrl&&<img className="project-details-image" src={item.imageUrl} alt={item.title||item.name}/>}<span className="detail-category">{item.category||'PROJECT'}{item.status?` · ${item.status}`:''}</span><h3>{item.title||item.name}</h3><p className="detail-description">{item.description||'No description available.'}</p>{item.technologies?.length>0&&<div className="tech-list">{item.technologies.map(t=><span key={t}>{t}</span>)}</div>}<div className="modal-actions">{item.githubUrl&&<a className="button primary" href={item.githubUrl} target="_blank" rel="noreferrer"><Code2 size={16}/> GitHub</a>}{item.liveUrl&&<a className="button" href={item.liveUrl} target="_blank" rel="noreferrer"><ExternalLink size={16}/> Live demo</a>}</div></article></div>}
+function ProjectDetails({item,onClose}){
+ if(!item)return null;
+ const images=[...new Set([item.imageUrl,...(Array.isArray(item.galleryImages)?item.galleryImages:[])].filter(Boolean))];
+ return <div className="project-details" role="dialog" aria-modal="true" aria-label={(item.title||'Project')+' details'} onClick={onClose}>
+  <article className="project-details-card" onClick={e=>e.stopPropagation()}>
+   <button type="button" className="detail-close" onClick={onClose} aria-label="Close project details"><X/></button>
+   {item.imageUrl&&<img className="project-details-image" src={item.imageUrl} alt={item.title||item.name||'Project cover'} loading="lazy"/>}
+   <span className="detail-category">{item.category||'PROJECT'}{item.status?' · '+item.status:''}</span>
+   <h3>{item.title||item.name}</h3>
+   <p className="detail-description">{item.description||'No short description available.'}</p>
+   {item.fullDescription&&<section className="project-details-section"><h4>Project overview</h4><p>{item.fullDescription}</p></section>}
+   {images.length>1&&<section className="project-details-section"><h4>Project gallery <small>{images.length} images</small></h4><div className="project-details-gallery">{images.map((url,index)=><img key={url+index} src={url} alt={(item.title||'Project')+' image '+(index+1)} loading="lazy"/>)}</div></section>}
+   {item.features?.length>0&&<section className="project-details-section"><h4>Key features</h4><ul>{item.features.map((feature,index)=><li key={feature+index}>{feature}</li>)}</ul></section>}
+   {item.challenges&&<section className="project-details-section"><h4>Challenges & implementation</h4><p>{item.challenges}</p></section>}
+   {item.outcomes&&<section className="project-details-section"><h4>Results & outcomes</h4><p>{item.outcomes}</p></section>}
+   {item.technologies?.length>0&&<section className="project-details-section"><h4>Technologies used</h4><div className="tech-list">{item.technologies.map(t=><span key={t}>{t}</span>)}</div></section>}
+   <div className="modal-actions">
+    {item.githubUrl&&<a className="button primary" href={item.githubUrl} target="_blank" rel="noreferrer"><Code2 size={16}/> GitHub repository</a>}
+    {item.liveUrl&&<a className="button" href={item.liveUrl} target="_blank" rel="noreferrer"><ExternalLink size={16}/> Live demo</a>}
+   </div>
+  </article>
+ </div>;
+}
 export default function App(){
  const[content,setContent]=useState(null),[loading,setLoading]=useState(true),[failed,setFailed]=useState(false),[menuOpen,setMenuOpen]=useState(false),[progress,setProgress]=useState(0),[copied,setCopied]=useState(false),[messageForm,setMessageForm]=useState({name:'',email:'',subject:'',message:'',website:''}),[messageState,setMessageState]=useState('idle'),[messageError,setMessageError]=useState(''),[preview,setPreview]=useState(null),[selectedProject,setSelectedProject]=useState(null),[query,setQuery]=useState(''),[category,setCategory]=useState('All'),[skillFilter,setSkillFilter]=useState('All'),[expanded,setExpanded]=useState({});
  const currentPage=window.location.pathname.replace(/\/+$/,'').split('/').filter(Boolean).pop()||'home';
