@@ -62,7 +62,7 @@ function Editor({type,initial,onSaved,onCancel}){
  async function handleProjectGalleryUpload(e){
   const files=Array.from(e.target.files||[]);e.target.value='';
   if(!files.length)return;
-  const current=String(form.galleryImages||'').split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+  const current=String(form.galleryImages||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const remaining=Math.max(0,30-current.length);
   if(!remaining){alert('This project already has the maximum of 30 gallery images.');return;}
   const selected=files.slice(0,remaining);
@@ -77,8 +77,8 @@ function Editor({type,initial,onSaved,onCancel}){
      uploadedUrls.push(result.url);
     }catch(error){failed.push(file.name+': '+error.message);}
    }
-   if(uploadedUrls.length)set('galleryImages',[...current,...uploadedUrls].join('\\n'));
-   if(failed.length)alert('Some images could not be uploaded:\\n'+failed.join('\\n'));
+   if(uploadedUrls.length)set('galleryImages',[...current,...uploadedUrls].join('\n'));
+   if(failed.length)alert('Some images could not be uploaded:\n'+failed.join('\n'));
   }finally{setUploading('');}
  }
  async function handlePdfUpload(k,e){
@@ -97,8 +97,8 @@ function Editor({type,initial,onSaved,onCancel}){
   try{
    const body={...form};
    if(body.technologies!==undefined)body.technologies=String(body.technologies).split(',').map(x=>x.trim()).filter(Boolean);
-   if(body.features!==undefined)body.features=String(body.features).split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-   if(body.galleryImages!==undefined)body.galleryImages=String(body.galleryImages).split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+   if(body.features!==undefined)body.features=String(body.features).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   if(body.galleryImages!==undefined)body.galleryImages=String(body.galleryImages).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
    for(const k of ['startYear','endYear','year','sortOrder','size'])if(body[k]==='')delete body[k];else if(body[k]!==undefined)body[k]=Number(body[k]);
    if(type==='skills'&&body.level!==undefined)body.level=Number(body.level);
    if(type==='education'&&body.level!==undefined)body.level=String(body.level).trim();
@@ -119,8 +119,8 @@ function Editor({type,initial,onSaved,onCancel}){
     <label htmlFor={fieldId}>{l}</label>
     <textarea id={fieldId} rows={4} value={form[k]} onChange={e=>set(k,e.target.value)} placeholder="Uploaded image URLs appear here, one per line. You can also paste image URLs."/>
     <label className="upload-btn project-gallery-upload"><Images size={14}/>{uploading===k?'Uploading images…':'Upload multiple images'}<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden disabled={!!uploading} onChange={handleProjectGalleryUpload}/></label>
-    <small className="field-help">{String(form[k]||'').split(/\\r?\\n/).filter(x=>x.trim()).length} gallery images · Maximum 30 · Each image up to 5 MB</small>
-    {String(form[k]||'').split(/\\r?\\n/).filter(x=>x.trim()).length>0&&<div className="project-gallery-preview">{String(form[k]).split(/\\r?\\n/).filter(x=>x.trim()).map((url,index)=><div key={url+index}><img src={url} alt={'Project gallery '+(index+1)} loading="lazy"/><button type="button" onClick={()=>set('galleryImages',String(form.galleryImages).split(/\\r?\\n/).filter(x=>x.trim()!==url).join('\\n'))} aria-label="Remove project image"><Trash2 size={13}/></button></div>)}</div>}
+    <small className="field-help">{String(form[k]||'').split(/\r?\n/).filter(x=>x.trim()).length} gallery images · Maximum 30 · Each image up to 5 MB</small>
+    {String(form[k]||'').split(/\r?\n/).filter(x=>x.trim()).length>0&&<div className="project-gallery-preview">{String(form[k]).split(/\r?\n/).filter(x=>x.trim()).map((url,index)=><div key={url+index}><img src={url} alt={'Project gallery '+(index+1)} loading="lazy"/><button type="button" onClick={()=>set('galleryImages',String(form.galleryImages).split(/\r?\n/).filter(x=>x.trim()!==url).join('\n'))} aria-label="Remove project image"><Trash2 size={13}/></button></div>)}</div>}
    </div>;
    return <div className="editor-field" key={k}>
     <label htmlFor={fieldId}>{l}</label>
@@ -285,7 +285,7 @@ async function handleGalleryBatchUpload(event){
   try{
    uploaded=await uploadApi.image(file,'gallery');
    currentFolder=uploaded.folder||currentFolder;
-   const name=file.name.replace(/\\.[^.]+$/,'').slice(0,160)||'Gallery photo';
+   const name=file.name.replace(/\.[^.]+$/,'').slice(0,160)||'Gallery photo';
    await contentApi.create('media',{name,url:uploaded.url,type:'gallery',alt:name,folder:uploaded.folder||new Date().toISOString().slice(0,10),size:uploaded.size,mimeType:uploaded.mimeType,published:true});
    saved+=1;
   }catch(error){
