@@ -34,7 +34,7 @@ function publicUser(user) {
 
 router.get('/providers', (_req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ google: Boolean(env.googleClientId && env.googleClientSecret), token: true });
+  res.json({ google: Boolean(env.googleClientId && env.googleClientSecret), token: Boolean(env.adminAccessToken) });
 });
 
 router.post('/token', tokenLoginLimiter, async (req, res, next) => {
