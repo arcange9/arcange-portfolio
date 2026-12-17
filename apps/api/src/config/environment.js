@@ -24,7 +24,7 @@ export const env = {
 export function validateEnvironment() {
   const missing = required.filter((key) => !process.env[key]);
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
-  if (!env.adminEmail || !/^[^\s@]+@[^\\s@]+\.[^\\s@]+$/.test(env.adminEmail)) {
+  if (!env.adminEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.adminEmail)) {
     throw new Error('ADMIN_EMAIL must be a valid email address.');
   }
   if (!env.adminAccessToken || env.adminAccessToken.length < 32) {
