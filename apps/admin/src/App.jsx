@@ -5,6 +5,14 @@ import SkillLogo from '../../../packages/shared/src/SkillLogo.jsx';
 import './styles.css';
 const modules=[['Overview','overview',ShieldCheck],['Messages','messages',Inbox],['Profile','profiles',User],['Projects','projects',FolderKanban],['Skills','skills',Wrench],['Education','education',GraduationCap],['Experience','experience',GraduationCap],['Achievements','achievements',Award],['Certificates','certificates',Award],['Gallery','media',ImageIcon],['CV','cvs',FileText],['Social Links','socials',LinkIcon],['Settings','settings',Settings],['Audit Logs','audit',History],['Trash','trash',Archive]];
 const mediaTypes=['gallery','image','banner'];
+const MAX_IMAGE_BYTES=20*1024*1024;
+const IMAGE_ACCEPT='image/*,.tif,.tiff,.heic,.heif,.avif';
+const verifiedEducationHistory=[
+ {institution:'Apaper International School',program:'Primary 1–2',level:'Primary Education',startYear:2016,endYear:2017,description:'Primary 1 and Primary 2.',featured:false,published:true},
+ {institution:'Indatwa Nursery & Primary',program:'Primary 3–6',level:'Primary Education',startYear:2018,endYear:2022,description:'Completed Primary 3 through Primary 6.',featured:false,published:true},
+ {institution:'École Secondaire Kaduha',program:'Secondary 1–3',level:'General Secondary Education',startYear:2022,endYear:2025,description:'Completed Secondary 1 through Secondary 3.',featured:false,published:true},
+ {institution:'Karenge Adventist Secondary School',program:'Computer Systems & Architecture — Level 3',level:'Level 3 (L3)',startYear:2025,endYear:2026,description:'Studied Computer Systems & Architecture at Level 3.',featured:true,published:true}
+];
 const skillCategories=['Programming Languages','Web Development','AI & Machine Learning','Mobile Applications','Desktop Applications','Databases','Embedded Systems & IoT','Computer Hardware','Networking','Cybersecurity','Cloud & DevOps','Design & CAD','Digital Electronics','Developer Tools','Operating Systems','IT Support & Troubleshooting','Other'];
 
 const starterSkillCatalog=[
@@ -362,21 +370,14 @@ const visibleMediaGroups=useMemo(()=>galleryFolderFilter==='All'?mediaGroups:med
  finally{setBusy(false);}
 }
 async function addEducationHistory(){
- const history=[
-  {institution:'Apaper International School',program:'Primary 1–2',level:'Primary Education',startYear:2016,endYear:2017,description:'Primary 1 and Primary 2.',featured:false,published:true},
-  {institution:'Indatwa Nursery & Primary',program:'Primary 3–6',level:'Primary Education',startYear:2018,endYear:2022,description:'Completed Primary 3 through Primary 6.',featured:false,published:true},
-  {institution:'École Secondaire Kaduha',program:'Secondary 1–3',level:'General Secondary Education',startYear:2022,endYear:2025,description:'Completed Secondary 1 through Secondary 3.',featured:false,published:true},
-  {institution:'Karenge Adventist Secondary School',program:'Computer Systems & Architecture — Level 3',level:'Level 3 (L3)',startYear:2025,endYear:2026,description:'Studied Computer Systems & Architecture at Level 3.',featured:true,published:true}
- ];
  const existing=new Set(rows.map(item=>(String(item.institution||'').trim().toLowerCase()+'|'+String(item.program||'').trim().toLowerCase())));
- const missing=history.filter(item=>!existing.has(item.institution.toLowerCase()+'|'+item.program.toLowerCase()));
- if(!missing.length){alert('Your known education history is already in the CMS.');return;}
- if(!confirm('Add '+missing.length+' verified education records to your Education collection? Existing entries will be kept.'))return;
+ const missing=verifiedEducationHistory.filter(item=>!existing.has(item.institution.toLowerCase()+'|'+item.program.toLowerCase()));
+ if(!missing.length){alert('Your verified education history is already in the CMS.');return;}
  setBusy(true);let added=0;
  try{
   for(const item of missing){await contentApi.create('education',item);added+=1;}
   setData(await contentApi.list('education'));
-  alert('Added '+added+' education records. You can edit each one in the Education panel.');
+  alert('Added '+added+' verified education records. You can now edit each record in the Education panel.');
  }catch(error){alert('Added '+added+' records before an error: '+error.message);try{setData(await contentApi.list('education'))}catch{}}
  finally{setBusy(false);}
 }
