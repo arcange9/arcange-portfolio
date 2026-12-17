@@ -22,7 +22,7 @@ const googleStartLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, stan
 const googleCallbackLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many Google sign-in callbacks. Please try again later.' } });
 
 function tokenMatches(candidate) {
-  if (typeof candidate !== 'string' || !candidate || candidate.length > 512 || !env.adminAccessToken) return false;
+  if (typeof candidate !== 'string' || !candidate || candidate.length > 512 || typeof env.adminAccessToken !== 'string' || env.adminAccessToken.length < 32) return false;
   const expectedDigest = crypto.createHash('sha256').update(env.adminAccessToken, 'utf8').digest();
   const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
   return crypto.timingSafeEqual(expectedDigest, candidateDigest);
@@ -34,7 +34,7 @@ function publicUser(user) {
 
 router.get('/providers', (_req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ google: Boolean(env.googleClientId && env.googleClientSecret), token: true });
+  res.json({ google: Boolean(env.googleClientId && env.googleClientSecret), token: Boolean(env.adminAccessToken && env.adminAccessToken.length >= 32) });
 });
 
 router.post('/token', tokenLoginLimiter, async (req, res, next) => {

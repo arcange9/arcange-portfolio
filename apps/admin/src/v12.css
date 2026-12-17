@@ -29,3 +29,24 @@
 .login-divider{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:var(--muted,#a1a1aa);font-size:9px;font-weight:750;letter-spacing:.12em;white-space:nowrap}
 .login-divider:before,.login-divider:after{content:"";height:1px;flex:1;background:#ffffff1c}
 .google-login-status{margin:17px 0 0;padding:10px 12px;border:1px solid #ffffff1a;border-radius:9px;background:#ffffff08;color:var(--muted,#a1a1aa);font-size:10px;line-height:1.55;text-align:center}
+
+/* Login and skill logos stay usable on phone-sized screens. */
+.token-input-row{width:100%}
+.token-input-row>input{width:0}
+.token-label-note{font-weight:450;color:#85858e}
+.token-length-hint{display:block;color:#85858e;font-size:10px;line-height:1.4;margin:0 2px}
+.google-login-status-error{border-color:#f59e0b44;background:#f59e0b0c;color:#fcd34d}
+.token-login-form>input:-webkit-autofill,
+.token-login-form>input:-webkit-autofill:hover,
+.token-login-form>input:-webkit-autofill:focus{-webkit-text-fill-color:#f4f4f5;transition:background-color 9999s ease-out 0s}
+.skill-logo-fallback{display:block;width:62%;height:62%;flex:none;color:currentColor}
+.skill-logo-fallback[hidden]{display:none}
+.dashboard .skill-logo{display:inline-grid;place-items:center;position:relative;flex:none;overflow:hidden;border:1px solid #10b98135;border-radius:9px;background:#0c1712;color:#6ee7b7}
+.dashboard .skill-logo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;filter:brightness(0) saturate(100%) invert(77%) sepia(43%) saturate(615%) hue-rotate(101deg) brightness(92%) contrast(89%)}
+@media(max-width:360px){
+ .login-card.token-login-card{width:calc(100% - 20px);padding:20px 14px}
+ .token-login-card h1{font-size:30px}
+ .token-input-row{gap:5px}
+ .token-visibility{min-width:52px;padding:0 7px}
+ .token-login-form>input,.token-input-row>input{font-size:11px}
+}
