@@ -376,13 +376,7 @@ const load=async()=>{
  if(['overview','settings','audit','trash','messages'].includes(type))return;
  setBusy(true);setLoadError('');
  try{
-  let items=await contentApi.list(type);
-  if(type==='education')items=await ensureVerifiedEducationRecords();
-  if(type==='cvs'){
-   const profiles=await contentApi.list('profiles');
-   if(profiles[0]?.resumeUrl)await ensureProfileCvRecord(profiles[0].resumeUrl);
-   items=await contentApi.list('cvs');
-  }
+  const items=await contentApi.list(type);
   setData(items);setCollectionCounts(current=>({...current,[type]:items.length}));
  }catch(error){
   setLoadError(error.message);
