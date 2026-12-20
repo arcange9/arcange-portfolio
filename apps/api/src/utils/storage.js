@@ -49,11 +49,12 @@ export function getManagedStoragePath(value) {
 
 export async function listStoredDocuments(prefix='documents', limit=100) {
   requireStorageConfig();
-  const safePrefix=String(prefix||'documents').replace(/^\\/+|\\/+$/g,'');
-  if(!safePrefix||safePrefix.split('/').some(part=>!part||part==='.'||part==='..')) {
+  const safePrefix=String(prefix||'documents').split('/').filter(Boolean).join('/');
+  if(!safePrefix||safePrefix.split('/').some(part=>part==='.'||part==='..')) {
     throw Object.assign(new Error('Invalid document folder'),{status:400});
   }
-  const endpoint=`${env.supabaseUrl.replace(/\\/$/,'')}/storage/v1/object/list/${encodeURIComponent(env.supabaseBucket)}`;
+  const baseUrl=env.supabaseUrl.endsWith('/')?env.supabaseUrl.slice(0,-1):env.supabaseUrl;
+  const endpoint=baseUrl+'/storage/v1/object/list/'+encodeURIComponent(env.supabaseBucket);
   const response=await fetch(endpoint,{
     method:'POST',
     headers:{
@@ -69,7 +70,7 @@ export async function listStoredDocuments(prefix='documents', limit=100) {
     })
   });
   if(!response.ok){
-    const detail=await response.text().catch(()=> '');
+    const detail=await response.text().catch(()=>'');
     throw Object.assign(new Error('Unable to list uploaded CV files'+(detail?': '+detail.slice(0,200):'')),{status:response.status>=400&&response.status<500?response.status:502});
   }
   const rows=await response.json();
@@ -77,16 +78,18 @@ export async function listStoredDocuments(prefix='documents', limit=100) {
   return rows.filter(item=>item&&typeof item.name==='string'&&item.name&&!item.name.includes('/'))
     .map(item=>{
       const pathname=safePrefix+'/'+item.name;
+      const lowerName=item.name.toLowerCase();
+      const extensionMime=lowerName.endsWith('.pdf')?'application/pdf':lowerName.endsWith('.docx')?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'';
       return {
         filename:item.name,
         path:pathname,
         url:objectUrl(pathname),
-        mimeType:item.metadata?.mimetype||item.metadata?.contentType||(/\\.pdf$/i.test(item.name)?'application/pdf':/\\.docx$/i.test(item.name)?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':''),
+        mimeType:item.metadata?.mimetype||item.metadata?.contentType||extensionMime,
         size:Number(item.metadata?.size)||0,
         createdAt:item.created_at||item.updated_at||null
       };
     })
-    .filter(item=>['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(item.mimeType)||/\\.(pdf|docx)$/i.test(item.filename));
+    .filter(item=>item.mimeType==='application/pdf'||item.mimeType==='application/vnd.openxmlformats-officedocument.wordprocessingml.document');
 }
 
 export async function uploadDocument(buffer, mimeType, folder = 'documents') {
