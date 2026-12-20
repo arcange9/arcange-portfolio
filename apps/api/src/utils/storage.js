@@ -84,7 +84,7 @@ export async function listStoredDocuments(prefix='documents', limit=100) {
         filename:item.name,
         path:pathname,
         url:objectUrl(pathname),
-        mimeType:item.metadata?.mimetype||item.metadata?.contentType||extensionMime,
+        mimeType:extensionMime||item.metadata?.mimetype||item.metadata?.contentType||'',
         size:Number(item.metadata?.size)||0,
         createdAt:item.created_at||item.updated_at||null
       };
