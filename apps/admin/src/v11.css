@@ -150,3 +150,11 @@
  .dashboard .gallery-admin-grid{grid-template-columns:minmax(0,1fr)}
  .dashboard .gallery-admin-card>img{height:180px}
 }
+
+/* Collection visibility and actionable load failures. */
+.dashboard nav button{display:flex;align-items:center;gap:10px}
+.dashboard nav button .nav-label{min-width:0;flex:1;text-align:left}
+.dashboard nav button .nav-count{display:inline-flex;min-width:22px;height:20px;align-items:center;justify-content:center;padding:0 6px;border:1px solid #10b98130;border-radius:999px;background:#10b98112;color:#6ee7b7;font-size:9px;font-weight:700;font-variant-numeric:tabular-nums}
+.dashboard .load-error-state{display:grid;justify-items:center;gap:10px;padding:28px;border:1px solid #f59e0b33;border-radius:12px;background:#f59e0b08}
+.dashboard .load-error-state p{max-width:680px;color:#fcd34d;font-size:12px;overflow-wrap:anywhere}
+.dashboard .load-error-state button{display:inline-flex;align-items:center;gap:7px}
