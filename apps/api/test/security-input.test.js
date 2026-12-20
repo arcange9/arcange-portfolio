@@ -120,6 +120,24 @@ test('creates safe, shared date folders for gallery and project image batches', 
   assert.throws(() => createDatedUploadFolder('../secret', date), /Invalid upload folder/);
 });
 
+test('accepts recovered CV storage metadata and rejects documents above 10 MB', () => {
+  assert.doesNotThrow(() => validateContentPayload('cvs', {
+    title: 'Curriculum Vitae',
+    url: 'https://storage.example.com/documents/cv.pdf',
+    version: '1.0',
+    uploadedAt: '2026-12-20T00:00:00.000Z',
+    originalName: 'cv.pdf',
+    mimeType: 'application/pdf',
+    size: 9 * 1024 * 1024,
+    active: true
+  }));
+  assert.throws(() => validateContentPayload('cvs', {
+    title: 'Too large CV',
+    url: 'https://storage.example.com/documents/cv.pdf',
+    size: 10 * 1024 * 1024 + 1
+  }), /CV file must be 10 MB or smaller/);
+});
+
 test('accepts media sizes measured in bytes up to 20 MB', () => {
   assert.doesNotThrow(() => validateContentPayload('media', {
     name: 'large image', url: 'https://cdn.example.com/large.webp',
