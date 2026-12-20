@@ -52,7 +52,7 @@ async function ensureCvRecords() {
       filename:'profile-cv',
       url:profile.resumeUrl,
       path:'',
-      mimeType:/\\.docx(?:$|\\?)/i.test(profile.resumeUrl)
+      mimeType:String(profile.resumeUrl).toLowerCase().split('?')[0].endsWith('.docx')
         ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         : 'application/pdf',
       size:0,
