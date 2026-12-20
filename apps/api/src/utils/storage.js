@@ -47,6 +47,48 @@ export function getManagedStoragePath(value) {
   }
 }
 
+export async function listStoredDocuments(prefix='documents', limit=100) {
+  requireStorageConfig();
+  const safePrefix=String(prefix||'documents').replace(/^\\/+|\\/+$/g,'');
+  if(!safePrefix||safePrefix.split('/').some(part=>!part||part==='.'||part==='..')) {
+    throw Object.assign(new Error('Invalid document folder'),{status:400});
+  }
+  const endpoint=`${env.supabaseUrl.replace(/\\/$/,'')}/storage/v1/object/list/${encodeURIComponent(env.supabaseBucket)}`;
+  const response=await fetch(endpoint,{
+    method:'POST',
+    headers:{
+      Authorization:'Bearer '+env.supabaseSecretKey,
+      apikey:env.supabaseSecretKey,
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+      prefix:safePrefix,
+      limit:Math.min(Math.max(Number(limit)||100,1),1000),
+      offset:0,
+      sortBy:{column:'created_at',order:'desc'}
+    })
+  });
+  if(!response.ok){
+    const detail=await response.text().catch(()=> '');
+    throw Object.assign(new Error('Unable to list uploaded CV files'+(detail?': '+detail.slice(0,200):'')),{status:response.status>=400&&response.status<500?response.status:502});
+  }
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Object.assign(new Error('Unexpected Supabase Storage response'),{status:502});
+  return rows.filter(item=>item&&typeof item.name==='string'&&item.name&&!item.name.includes('/')&&item.metadata&&typeof item.metadata==='object')
+    .map(item=>{
+      const pathname=safePrefix+'/'+item.name;
+      return {
+        filename:item.name,
+        path:pathname,
+        url:objectUrl(pathname),
+        mimeType:item.metadata.mimetype||item.metadata.contentType||'',
+        size:Number(item.metadata.size)||0,
+        createdAt:item.created_at||item.updated_at||null
+      };
+    })
+    .filter(item=>['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(item.mimeType)||/\\.(pdf|docx)$/i.test(item.filename));
+}
+
 export async function uploadDocument(buffer, mimeType, folder = 'documents') {
   requireStorageConfig();
   const documentExtensions = { 'application/pdf': 'pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx' };
