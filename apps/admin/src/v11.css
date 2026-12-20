@@ -110,3 +110,51 @@
  .dashboard .settings-control-card{padding:12px}
  .dashboard .settings-section-toggles{grid-template-columns:1fr}
 }
+
+/* Gallery manager: date folders, batch uploads and thumbnail management. */
+.dashboard .gallery-batch-upload{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.dashboard .gallery-folder-manager{display:grid;gap:18px}
+.dashboard .gallery-folder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff06}
+.dashboard .gallery-folder-toolbar label{display:flex;align-items:center;gap:9px;color:#a1a1aa;font-size:11px}
+.dashboard .gallery-folder-toolbar select{min-width:180px;max-width:100%;padding:8px 10px;border:1px solid #ffffff1c;border-radius:8px;background:#101014;color:#f4f4f5}
+.dashboard .gallery-folder-toolbar>span{color:#85858e;font-size:10px}
+.dashboard .gallery-folder-group{display:grid;gap:10px;padding:14px;border:1px solid #ffffff14;border-radius:14px;background:#ffffff04}
+.dashboard .gallery-folder-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.dashboard .gallery-folder-heading>div{display:flex;align-items:center;gap:9px;color:#a7f3d0}
+.dashboard .gallery-folder-heading strong{font-size:12px}
+.dashboard .gallery-folder-heading small{color:#85858e;font-size:10px}
+.dashboard .gallery-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}
+.dashboard .gallery-admin-card{min-width:0;overflow:hidden;border:1px solid #ffffff15;border-radius:11px;background:#0d0d10}
+.dashboard .gallery-admin-card>img{display:block;width:100%;height:130px;object-fit:cover;background:#09090b}
+.dashboard .gallery-admin-card-info{display:grid;gap:4px;padding:9px 10px;min-width:0}
+.dashboard .gallery-admin-card-info strong{font-size:11px;overflow-wrap:anywhere}
+.dashboard .gallery-admin-card-info small{color:#85858e;font-size:9px;overflow-wrap:anywhere}
+.dashboard .gallery-admin-card .row-actions{display:flex;justify-content:flex-end;gap:5px;padding:0 9px 9px}
+.dashboard .gallery-admin-card .row-actions button{min-height:30px;padding:6px 8px}
+.dashboard .project-gallery-editor textarea{width:100%;min-width:0;padding:11px;border:1px solid #ffffff1d;border-radius:10px;background:#09090bcc;color:#f4f4f5;resize:vertical}
+.dashboard .project-gallery-upload{display:inline-flex;width:max-content;margin-top:8px;cursor:pointer}
+.dashboard .project-gallery-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:10px}
+.dashboard .project-gallery-preview>div{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:8px;border:1px solid #ffffff20;background:#09090b}
+.dashboard .project-gallery-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.dashboard .project-gallery-preview button{position:absolute;top:4px;right:4px;width:26px;height:26px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:7px;background:#09090bcc;color:#fecaca;cursor:pointer}
+.dashboard .cv-open-link{display:inline-flex;min-height:34px;align-items:center}
+.dashboard .sync-defaults-button{width:max-content;margin-top:14px}
+@media(max-width:760px){
+ .dashboard .gallery-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard .gallery-admin-card>img{height:110px}
+ .dashboard .gallery-folder-toolbar{align-items:flex-start}
+ .dashboard .gallery-folder-toolbar label{width:100%;align-items:flex-start;flex-direction:column}
+ .dashboard .gallery-folder-toolbar select{width:100%}
+}
+@media(max-width:360px){
+ .dashboard .gallery-admin-grid{grid-template-columns:minmax(0,1fr)}
+ .dashboard .gallery-admin-card>img{height:180px}
+}
+
+/* Collection visibility and actionable load failures. */
+.dashboard nav button{display:flex;align-items:center;gap:10px}
+.dashboard nav button .nav-label{min-width:0;flex:1;text-align:left}
+.dashboard nav button .nav-count{display:inline-flex;min-width:22px;height:20px;align-items:center;justify-content:center;padding:0 6px;border:1px solid #10b98130;border-radius:999px;background:#10b98112;color:#6ee7b7;font-size:9px;font-weight:700;font-variant-numeric:tabular-nums}
+.dashboard .load-error-state{display:grid;justify-items:center;gap:10px;padding:28px;border:1px solid #f59e0b33;border-radius:12px;background:#f59e0b08}
+.dashboard .load-error-state p{max-width:680px;color:#fcd34d;font-size:12px;overflow-wrap:anywhere}
+.dashboard .load-error-state button{display:inline-flex;align-items:center;gap:7px}
