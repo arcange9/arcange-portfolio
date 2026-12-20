@@ -74,15 +74,15 @@ export async function listStoredDocuments(prefix='documents', limit=100) {
   }
   const rows=await response.json();
   if(!Array.isArray(rows))throw Object.assign(new Error('Unexpected Supabase Storage response'),{status:502});
-  return rows.filter(item=>item&&typeof item.name==='string'&&item.name&&!item.name.includes('/')&&item.metadata&&typeof item.metadata==='object')
+  return rows.filter(item=>item&&typeof item.name==='string'&&item.name&&!item.name.includes('/'))
     .map(item=>{
       const pathname=safePrefix+'/'+item.name;
       return {
         filename:item.name,
         path:pathname,
         url:objectUrl(pathname),
-        mimeType:item.metadata.mimetype||item.metadata.contentType||'',
-        size:Number(item.metadata.size)||0,
+        mimeType:item.metadata?.mimetype||item.metadata?.contentType||(/\\.pdf$/i.test(item.name)?'application/pdf':/\\.docx$/i.test(item.name)?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':''),
+        size:Number(item.metadata?.size)||0,
         createdAt:item.created_at||item.updated_at||null
       };
     })
