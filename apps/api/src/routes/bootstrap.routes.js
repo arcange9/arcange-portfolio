@@ -4,6 +4,7 @@ import { audit } from '../utils/audit.js';
 import Profile from '../models/Profile.js';
 import Project from '../models/Project.js';
 import Skill from '../models/Skill.js';
+import Education from '../models/Education.js';
 import Experience from '../models/Experience.js';
 import SocialLink from '../models/SocialLink.js';
 import SiteSettings from '../models/SiteSettings.js';
@@ -62,7 +63,7 @@ const fallbackSocials = [
 
 router.post('/current-site', async (req, res, next) => {
   try {
-    const created = { profiles:0, projects:0, skills:0, experience:0, socials:0, settings:0 };
+    const created = { profiles:0, projects:0, skills:0, education:0, experience:0, socials:0, settings:0 };
     const updated = { legacySkillCategories:0, defaultTheme:0 };
 
     if (!(await Profile.exists({}))) {
@@ -90,6 +91,20 @@ router.post('/current-site', async (req, res, next) => {
         if (!existing.icon && skill.icon) existing.icon = skill.icon;
         await existing.save();
         updated.legacySkillCategories += 1;
+      }
+    }
+
+    const fallbackEducation = [
+      { institution:'Apaper International School', program:'Primary 1–2', level:'Primary Education', startYear:2016, endYear:2017, description:'Primary 1 and Primary 2.', featured:false, published:true },
+      { institution:'Indatwa Nursery & Primary', program:'Primary 3–6', level:'Primary Education', startYear:2018, endYear:2022, description:'Completed Primary 3 through Primary 6.', featured:false, published:true },
+      { institution:'École Secondaire Kaduha', program:'Secondary 1–3', level:'General Secondary Education', startYear:2022, endYear:2025, description:'Completed Secondary 1 through Secondary 3.', featured:false, published:true },
+      { institution:'Karenge Adventist Secondary School', program:'Computer Systems & Architecture — Level 3', level:'Level 3 (L3)', startYear:2025, endYear:2026, description:'Studied Computer Systems & Architecture at Level 3.', featured:true, published:true }
+    ];
+    for (const education of fallbackEducation) {
+      const exists = await Education.findOne({ institution:education.institution, program:education.program });
+      if (!exists) {
+        await Education.create(education);
+        created.education += 1;
       }
     }
 

@@ -47,6 +47,51 @@ export function getManagedStoragePath(value) {
   }
 }
 
+export async function listStoredDocuments(prefix='documents', limit=100) {
+  requireStorageConfig();
+  const safePrefix=String(prefix||'documents').split('/').filter(Boolean).join('/');
+  if(!safePrefix||safePrefix.split('/').some(part=>part==='.'||part==='..')) {
+    throw Object.assign(new Error('Invalid document folder'),{status:400});
+  }
+  const baseUrl=env.supabaseUrl.endsWith('/')?env.supabaseUrl.slice(0,-1):env.supabaseUrl;
+  const endpoint=baseUrl+'/storage/v1/object/list/'+encodeURIComponent(env.supabaseBucket);
+  const response=await fetch(endpoint,{
+    method:'POST',
+    headers:{
+      Authorization:'Bearer '+env.supabaseSecretKey,
+      apikey:env.supabaseSecretKey,
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+      prefix:safePrefix,
+      limit:Math.min(Math.max(Number(limit)||100,1),1000),
+      offset:0,
+      sortBy:{column:'created_at',order:'desc'}
+    })
+  });
+  if(!response.ok){
+    const detail=await response.text().catch(()=>'');
+    throw Object.assign(new Error('Unable to list uploaded CV files'+(detail?': '+detail.slice(0,200):'')),{status:response.status>=400&&response.status<500?response.status:502});
+  }
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Object.assign(new Error('Unexpected Supabase Storage response'),{status:502});
+  return rows.filter(item=>item&&typeof item.name==='string'&&item.name&&!item.name.includes('/'))
+    .map(item=>{
+      const pathname=safePrefix+'/'+item.name;
+      const lowerName=item.name.toLowerCase();
+      const extensionMime=lowerName.endsWith('.pdf')?'application/pdf':lowerName.endsWith('.docx')?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'';
+      return {
+        filename:item.name,
+        path:pathname,
+        url:objectUrl(pathname),
+        mimeType:extensionMime||item.metadata?.mimetype||item.metadata?.contentType||'',
+        size:Number(item.metadata?.size)||0,
+        createdAt:item.created_at||item.updated_at||null
+      };
+    })
+    .filter(item=>item.mimeType==='application/pdf'||item.mimeType==='application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+}
+
 export async function uploadDocument(buffer, mimeType, folder = 'documents') {
   requireStorageConfig();
   const documentExtensions = { 'application/pdf': 'pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx' };
@@ -66,6 +111,17 @@ export async function uploadDocument(buffer, mimeType, folder = 'documents') {
   }
   return { filename, path: storagePath, url: objectUrl(storagePath) };
 }
+const UPLOAD_SCOPES = new Set(['gallery','projects','profiles','achievements','certificates','portfolio']);
+
+export function createDatedUploadFolder(scope='portfolio', date=new Date()) {
+  const safeScope=String(scope||'portfolio').toLowerCase();
+  if(!UPLOAD_SCOPES.has(safeScope))throw Object.assign(new Error('Invalid upload folder'),{status:400});
+  const year=String(date.getUTCFullYear());
+  const month=String(date.getUTCMonth()+1).padStart(2,'0');
+  const day=String(date.getUTCDate()).padStart(2,'0');
+  return {name:`${year}-${month}-${day}`,path:`${safeScope}/${year}/${month}/${day}`};
+}
+
 export async function uploadImage(buffer, mimeType, folder = 'images') {
   requireStorageConfig();
   const extension = IMAGE_EXTENSIONS[mimeType];

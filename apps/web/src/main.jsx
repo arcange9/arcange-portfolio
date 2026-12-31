@@ -12,6 +12,7 @@ import './loader.css';
 import './v12.css';
 import './v13.css';
 import './cursor.css';
+import './editorial.css';
 import { initAnalytics } from './analytics.js';
 
 initAnalytics();
